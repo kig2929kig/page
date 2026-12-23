@@ -1,6 +1,7 @@
 ---
 import { getSinglePage } from "@/lib/contentParser.astro";
 import dateFormat from "@/lib/utils/dateFormat";
+import { imageDimensions } from "@/lib/utils/imageDimensions";
 import { humanize, plainify, slugify } from "@/lib/utils/textConverter";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
@@ -33,7 +34,9 @@ const { className, posts, fluid } = Astro.props;
               src={post.data.image}
               alt={post.data.title}
               width={i === 0 ? 1000 : 445}
-              height={i === 0 ? 562 : 250}
+              height={
+                imageDimensions(post.data.image, i === 0 ? 1000 : 445).height
+              }
               loading={i === 0 ? "eager" : "lazy"}
             />
           </a>

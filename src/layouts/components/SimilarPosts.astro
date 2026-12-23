@@ -1,5 +1,6 @@
 ---
 import dateFormat from "@/lib/utils/dateFormat";
+import { imageDimensions } from "@/lib/utils/imageDimensions";
 import { humanize, slugify } from "@/lib/utils/textConverter";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
@@ -25,7 +26,7 @@ const { posts } = Astro.props;
               src={post.data.image}
               alt={post.data.title}
               width={445}
-              height={250}
+              height={imageDimensions(post.data.image, 445).height}
             />
           </a>
         )}

@@ -3,6 +3,7 @@ import Share from "@/components/Share.astro";
 import SimilarPosts from "@/components/SimilarPosts.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
 import dateFormat from "@/lib/utils/dateFormat";
+import { imageDimensions } from "@/lib/utils/imageDimensions";
 import similerItems from "@/lib/utils/similarItems";
 import { humanize, markdownify, slugify } from "@/lib/utils/textConverter";
 import { Image } from "astro:assets";
@@ -16,6 +17,7 @@ const similarPosts = similerItems(post, posts, post.slug);
 const { Content } = await render(post);
 const { title, description, authors, categories, image, date, tags } =
   post.data;
+const imageDims = image ? imageDimensions(image, 1344) : null;
 ---
 
 <section class="section">
@@ -82,8 +84,8 @@ const { title, description, authors, categories, image, date, tags } =
           image && (
             <Image
               src={image}
-              height={756}
-              width={1344}
+              height={imageDims!.height}
+              width={imageDims!.width}
               alt={title}
               class="rounded-lg w-full"
             />
