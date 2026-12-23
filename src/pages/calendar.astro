@@ -1,10 +1,14 @@
 ---
 import Calendar from "@/components/Calendar";
 import calendarConfig from "@/config/calendar.json";
-import type { CalendarEventItem } from "@/lib/calendar/types";
+import type {
+  CalendarEventItem,
+  PublicCalendarEvent,
+} from "@/lib/calendar/types";
 import { getSeoulTodayKey } from "@/lib/calendar/ics";
 import Base from "@/layouts/Base.astro";
 import calendarSnapshot from "@/data/calendar-events.json";
+import publicEventsSnapshot from "@/data/public-events.json";
 
 // Public Google Calendar .ics events snapshotted by scripts/fetch-calendar.mjs
 // (empty array when `icsUrl` in src/config/calendar.json is blank).
@@ -12,6 +16,27 @@ const snapshotEvents: CalendarEventItem[] = Array.isArray(
   calendarSnapshot.events,
 )
   ? (calendarSnapshot.events as CalendarEventItem[])
+  : [];
+
+// Manually curated public events kept in a separate JSON file so the .ics
+// snapshot refresh (holidays/observances) can never overwrite them.
+const publicEvents: CalendarEventItem[] = Array.isArray(
+  publicEventsSnapshot.events,
+)
+  ? (publicEventsSnapshot.events as PublicCalendarEvent[]).map((item) => ({
+      kind: "event" as const,
+      id: item.id,
+      date: item.date,
+      startTime: null,
+      endTime: null,
+      allDay: item.allDay ?? true,
+      summary: item.title,
+      description: item.description ?? "",
+      location: "",
+      source: "public" as const,
+      category: item.category ?? "일정",
+      calendarLabel: item.calendarLabel ?? "공개 일정",
+    }))
   : [];
 
 const icsUrl =
@@ -38,6 +63,7 @@ const description =
         <Calendar
           client:load
           events={snapshotEvents}
+          publicEvents={publicEvents}
           icsUrl={icsUrl}
           label={label}
           todayKey={todayKey}

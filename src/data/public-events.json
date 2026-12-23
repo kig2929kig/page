@@ -1,0 +1,15 @@
+{
+  "updatedAt": "2026-12-23",
+  "events": [
+    {
+      "id": "public-2027-01-08-graduation",
+      "title": "졸업식",
+      "date": "2027-01-08",
+      "allDay": true,
+      "source": "public",
+      "category": "일정",
+      "description": "",
+      "calendarLabel": "공개 일정"
+    }
+  ]
+}

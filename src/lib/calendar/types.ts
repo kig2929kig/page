@@ -1,3 +1,5 @@
+export type CalendarEventSource = "holiday" | "public";
+
 export interface CalendarEventItem {
   kind: "event";
   id: string;
@@ -10,6 +12,25 @@ export interface CalendarEventItem {
   summary: string;
   description: string;
   location: string;
+  /** Origin of the entry: Google holiday .ics snapshot or manually curated public events */
+  source?: CalendarEventSource;
+  /** Detail chip label override (e.g. "일정" for manual public events) */
+  category?: string;
+  /** Calendar label override shown in the detail meta line (e.g. "공개 일정") */
+  calendarLabel?: string;
+}
+
+/** Entry stored in src/data/public-events.json (survives .ics snapshot refreshes). */
+export interface PublicCalendarEvent {
+  id: string;
+  title: string;
+  /** YYYY-MM-DD (Asia/Seoul) */
+  date: string;
+  allDay: boolean;
+  source: "public";
+  category?: string;
+  description?: string;
+  calendarLabel?: string;
 }
 
 /** Event written by the visitor in this browser (stored in localStorage). */

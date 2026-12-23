@@ -27,10 +27,20 @@ const OBSERVANCE = {
   badgeText: "#63509B",
   dot: "#8E75C9",
 } as const;
+// Manually curated public events (src/data/public-events.json) sit in a crisp
+// pastel blue so they read as a third, distinct kind: 공휴일 / 기념일 / 일정.
+const PUBLIC_EVENT = {
+  badgeBg: "#EBF3FA",
+  badgeText: "#35669A",
+  dot: "#4A7FB5",
+  ring: "#C5DBEF",
+} as const;
 
 interface CalendarProps {
   /** Public .ics snapshot (empty when the slot is not configured) */
   events: CalendarEventItem[];
+  /** Manually curated public events (kept apart from the .ics snapshot) */
+  publicEvents: CalendarEventItem[];
   icsUrl: string;
   label: string;
   /** Built-time "today" (Asia/Seoul, YYYY-MM-DD) so SSR markup is stable */
@@ -49,6 +59,21 @@ function isStatutoryHoliday(event: CalendarEventItem): boolean {
     .split("\n")[0]
     ?.trim();
   return firstLine === "공휴일";
+}
+
+/** Manual public events (public-events.json) are tagged with source "public". */
+function isPublicEvent(event: CalendarEventItem): boolean {
+  return event.source === "public";
+}
+
+function eventPalette(event: CalendarEventItem) {
+  if (isPublicEvent(event)) return PUBLIC_EVENT;
+  return isStatutoryHoliday(event) ? HOLIDAY : OBSERVANCE;
+}
+
+function eventChipLabel(event: CalendarEventItem): string {
+  if (isPublicEvent(event)) return event.category || "일정";
+  return isStatutoryHoliday(event) ? "공휴일" : "기념일";
 }
 
 function timeLabel(item: {
@@ -88,16 +113,24 @@ function EventRow({
   item: CalendarEventItem;
   label: string;
 }) {
-  const holiday = isStatutoryHoliday(item);
-  const meta = [label, timeLabel(item), item.location]
+  const isPublic = isPublicEvent(item);
+  const holiday = !isPublic && isStatutoryHoliday(item);
+  const calendarLabel = isPublic
+    ? item.calendarLabel || "공개 일정"
+    : label;
+  const meta = [calendarLabel, timeLabel(item), item.location]
     .filter(Boolean)
     .join(" · ");
-  const chipLabel = holiday ? "공휴일" : "기념일";
+  const chipLabel = eventChipLabel(item);
   return (
     <li
       className={cx(
         "rounded-xl bg-white p-3.5 ring-1 sm:p-4",
-        holiday ? "ring-[#FECACA]" : "ring-[#E8EEF5]",
+        holiday
+          ? "ring-[#FECACA]"
+          : isPublic
+            ? "ring-[#CFE3F5]"
+            : "ring-[#E8EEF5]",
       )}
     >
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -109,13 +142,19 @@ function EventRow({
             "inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] leading-4",
             holiday
               ? "bg-[#FEE2E2] font-bold text-[#B91C1C]"
-              : "bg-[#F1ECFA] font-semibold text-[#63509B]",
+              : isPublic
+                ? "bg-[#EBF3FA] font-semibold text-[#35669A]"
+                : "bg-[#F1ECFA] font-semibold text-[#63509B]",
           )}
         >
           <span
             className={cx(
               "h-1.5 w-1.5 rounded-full",
-              holiday ? "bg-[#DC2626]" : "bg-[#8E75C9]",
+              holiday
+                ? "bg-[#DC2626]"
+                : isPublic
+                  ? "bg-[#4A7FB5]"
+                  : "bg-[#8E75C9]",
             )}
             aria-hidden="true"
           />
@@ -131,6 +170,7 @@ function EventRow({
 
 export default function Calendar({
   events: initialEvents,
+  publicEvents,
   icsUrl,
   label,
   todayKey: serverTodayKey,
@@ -192,9 +232,12 @@ export default function Calendar({
       else map.set(date, [event]);
     };
     for (const event of icsEvents) push(event.date, event);
+    // Manual public events are merged after the .ics snapshot and never
+    // replaced by the live .ics refresh above.
+    for (const event of publicEvents) push(event.date, event);
     for (const [date, list] of map) map.set(date, sortEvents(list));
     return map;
-  }, [icsEvents]);
+  }, [icsEvents, publicEvents]);
 
   const cells = useMemo(
     () => buildMonthGrid(view.year, view.month),
@@ -259,7 +302,7 @@ export default function Calendar({
   );
 
   const legend = (
-    <div className="flex items-center justify-center gap-4 text-xs text-[#64748B] md:justify-end md:text-sm">
+    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[#64748B] md:justify-end md:text-sm">
       <span className="inline-flex items-center gap-1.5">
         <span
           className="h-2 w-2 rounded-full bg-[#DC2626]"
@@ -273,6 +316,13 @@ export default function Calendar({
           aria-hidden="true"
         />
         기념일
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span
+          className="h-2 w-2 rounded-full bg-[#4A7FB5]"
+          aria-hidden="true"
+        />
+        일정
       </span>
     </div>
   );
@@ -345,7 +395,7 @@ export default function Calendar({
             오늘
           </button>
         </div>
-        {icsUrl && legend}
+        {(icsUrl || publicEvents.length > 0) && legend}
       </div>
 
       {/* weekday header */}
@@ -431,18 +481,22 @@ export default function Calendar({
               {/* desktop: compact badges */}
               <span className="mt-1 hidden min-w-0 flex-col gap-1 md:flex">
                 {items.slice(0, 2).map((item) => {
-                  const holiday = isStatutoryHoliday(item);
-                  const palette = holiday ? HOLIDAY : OBSERVANCE;
+                  const isPublic = isPublicEvent(item);
+                  const holiday = !isPublic && isStatutoryHoliday(item);
+                  const palette = eventPalette(item);
                   return (
                     <span
                       key={item.id}
                       className={cx(
                         "flex min-w-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] leading-4",
-                        holiday ? "font-semibold" : "font-medium",
+                        holiday ? "font-semibold" : isPublic ? "font-semibold" : "font-medium",
                       )}
                       style={{
                         backgroundColor: palette.badgeBg,
                         color: palette.badgeText,
+                        boxShadow: isPublic
+                          ? `inset 0 0 0 1px ${PUBLIC_EVENT.ring}`
+                          : undefined,
                       }}
                     >
                       <span
@@ -470,11 +524,7 @@ export default function Calendar({
                   <span
                     key={item.id}
                     className="h-1.5 w-1.5 rounded-full"
-                    style={{
-                      backgroundColor: isStatutoryHoliday(item)
-                        ? HOLIDAY.dot
-                        : OBSERVANCE.dot,
-                    }}
+                    style={{ backgroundColor: eventPalette(item).dot }}
                   />
                 ))}
                 {items.length > 3 && (
