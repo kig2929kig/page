@@ -10,6 +10,18 @@
       "category": "일정",
       "description": "",
       "calendarLabel": "공개 일정"
+    },
+    {
+      "id": "public-2027-02-01-workday",
+      "title": "근무일",
+      "date": "2027-02-01",
+      "allDay": false,
+      "startTime": "08:30",
+      "endTime": "16:30",
+      "source": "public",
+      "category": "일정",
+      "description": "",
+      "calendarLabel": "공개 일정"
     }
   ]
 }

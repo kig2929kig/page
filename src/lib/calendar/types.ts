@@ -27,6 +27,10 @@ export interface PublicCalendarEvent {
   /** YYYY-MM-DD (Asia/Seoul) */
   date: string;
   allDay: boolean;
+  /** HH:mm (Asia/Seoul) for timed events; omitted or null for all-day events */
+  startTime?: string | null;
+  /** HH:mm (Asia/Seoul) for timed events; omitted or null for all-day events */
+  endTime?: string | null;
   source: "public";
   category?: string;
   description?: string;
