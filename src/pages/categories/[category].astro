@@ -27,11 +27,12 @@ const title = humanize(category || "");
 ---
 
 <Base title={`카테고리 — ${title}`}>
-  <div class="section">
+  <section class="section pb-12">
     <div class="container">
-      <p class="text-center text-2xl mb-4">카테고리</p>
-      <h1 class="h2 mb-16 text-center text-primary">{title}</h1>
+      <p class="mb-2 text-sm font-bold text-[#35669A]">카테고리</p>
+      <h1 class="mb-3 text-left text-3xl font-bold tracking-tight text-[#0F172A]">{title}</h1>
+      <p class="mb-8 text-sm text-[#475569]">글 {sortedPosts.length}편</p>
       <Posts posts={sortedPosts} fluid={false} />
     </div>
-  </div>
+  </section>
 </Base>

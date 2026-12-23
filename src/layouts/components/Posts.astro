@@ -1,11 +1,9 @@
 ---
 import { getSinglePage } from "@/lib/contentParser.astro";
 import dateFormat from "@/lib/utils/dateFormat";
-import { imageDimensions } from "@/lib/utils/imageDimensions";
 import { humanize, plainify, slugify } from "@/lib/utils/textConverter";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
-import { BiCalendarEdit, BiCategoryAlt } from "react-icons/bi";
 
 type Props = {
   posts: CollectionEntry<"posts">[];
@@ -17,110 +15,118 @@ const authors = await getSinglePage("authors");
 const { className, posts, fluid } = Astro.props;
 ---
 
-<div
-  class={`row gy-5 gx-4 ${className} ${posts.length == 1 ? "justify-center" : ""} `}
->
+<div class={`row gy-5 gx-4 ${className ?? ""}`}>
   {
-    posts.map((post, i: number) => (
-      <div class={i === 0 && fluid != false ? "col-12" : "col-12 sm:col-6"}>
-        <article class="overflow-hidden rounded-2xl bg-white ring-1 ring-[#E8EEF5] shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
-        {post.data.image && (
-          <a
-            href={`/blog/${post.id}/`}
-            class="block hover:text-primary overflow-hidden group"
-            aria-label={post.data.title}
+    posts.map((post, i: number) => {
+      const featured = i === 0 && fluid != false;
+      const postAuthors = authors.filter((author) =>
+        post.data.authors
+          .map((author) => slugify(author))
+          .includes(slugify(author.data.title)),
+      );
+      return (
+        <div class={featured ? "col-12" : "col-12 sm:col-6"}>
+          <article
+            class:list={[
+              "h-full overflow-hidden rounded-2xl bg-white ring-1 ring-[#E8EEF5] shadow-[0_1px_3px_rgba(15,23,42,0.05)]",
+              featured && "md:grid md:grid-cols-2",
+            ]}
           >
-            <Image
-              class="group-hover:scale-[1.03] transition duration-300 w-full"
-              src={post.data.image}
-              alt={post.data.title}
-              width={i === 0 ? 1000 : 445}
-              height={
-                imageDimensions(post.data.image, i === 0 ? 1000 : 445).height
-              }
-              loading={i === 0 ? "eager" : "lazy"}
-            />
-          </a>
-        )}
-        <div class="px-5 pb-6 pt-5 md:px-7 md:pb-7 md:pt-6">
-        <ul class="mb-3 flex flex-wrap items-center text-text">
-          <li class="mr-5">
-            {authors
-              .filter((author) =>
-                post.data.authors
-                  .map((author) => slugify(author))
-                  .includes(slugify(author.data.title)),
-              )
-              .map((author) => (
+            {post.data.image && (
+              <a
+                href={`/blog/${post.id}/`}
+                class="group block overflow-hidden bg-[#FFF8EC]"
+                aria-label={post.data.title}
+              >
+                <Image
+                  class:list={[
+                    "w-full bg-[#FFF8EC] object-contain transition duration-300 group-hover:scale-[1.02]",
+                    featured
+                      ? "aspect-[1344/630] md:h-full md:min-h-[300px]"
+                      : "aspect-[16/9]",
+                  ]}
+                  src={post.data.image}
+                  alt={post.data.title}
+                  width={featured ? 800 : 560}
+                  height={featured ? 450 : 315}
+                  loading={i === 0 ? "eager" : "lazy"}
+                />
+              </a>
+            )}
+            <div class="flex flex-col px-5 py-5 md:px-7 md:py-6">
+              {post.data.categories.length > 0 && (
+                <ul class="mb-3 flex flex-wrap gap-2">
+                  {post.data.categories.map((category) => (
+                    <li>
+                      <a
+                        href={`/categories/${slugify(category)}/`}
+                        class="inline-block rounded-full bg-[#EBF3FA] px-3 py-1 text-xs font-bold text-[#35669A] transition hover:bg-[#DCEBF8]"
+                      >
+                        {humanize(category)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <h2
+                class:list={[
+                  "mb-2.5 font-bold tracking-tight text-[#0F172A]",
+                  featured
+                    ? "text-[24px] leading-snug sm:text-[28px]"
+                    : "text-[20px] leading-snug",
+                ]}
+              >
                 <a
-                  href="/about/"
-                  class="flex items-center hover:text-primary font-medium"
+                  href={`/blog/${post.id}/`}
+                  class="block transition duration-300 hover:text-primary"
                 >
-                  {author.data.image && (
-                    <Image
-                      src={author.data.image}
-                      alt={author.data.title}
-                      height={50}
-                      width={50}
-                      class="mr-2 h-6 w-6 rounded-full"
-                    />
-                  )}
-                  <span>{author.data.title}</span>
+                  {post.data.title}
                 </a>
-              ))}
-          </li>
-          <li class="mr-5 flex items-center flex-wrap font-medium">
-            <BiCalendarEdit className="mr-1 h-5 w-5 text-gray-600" />
-            {dateFormat(post.data.date!)}
-          </li>
-          <li class="mr-5 flex items-center flex-wrap">
-            <BiCategoryAlt className="mr-1 h-[18px] w-[18px] text-gray-600" />
-
-            <ul>
-              {post.data.categories.map((category, i: number) => (
-                <li class="inline-block">
+              </h2>
+              <p class="line-clamp-2 text-[15px] leading-relaxed text-[#334155]">
+                {post.data.description
+                  ? post.data.description
+                  : plainify(post.body ?? "")}
+              </p>
+              <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#475569]">
+                {postAuthors.map((author) => (
                   <a
-                    href={`/categories/${slugify(category)}/`}
-                    class="mr-2 hover:text-primary font-medium"
+                    href="/about/"
+                    class="flex items-center font-medium hover:text-primary"
                   >
-                    {humanize(category)}
-                    {i !== post.data.categories.length - 1 && ","}
+                    {author.data.image && (
+                      <Image
+                        src={author.data.image}
+                        alt={author.data.title}
+                        height={50}
+                        width={50}
+                        class="mr-1.5 h-5 w-5 rounded-full object-cover"
+                      />
+                    )}
+                    <span>{author.data.title}</span>
                   </a>
-                </li>
-              ))}
-            </ul>
-          </li>
-        </ul>
-        <h3 class="mb-3">
-          <a
-            href={`/blog/${post.id}/`}
-            class="block hover:text-primary transition duration-300"
-          >
-            {post.data.title}
-          </a>
-        </h3>
-        <p class="text-text line-clamp-2">
-          {post.data.description
-            ? post.data.description
-            : plainify(post.body ?? "")}
-        </p>
-        {post.data.tags && post.data.tags.length > 0 && (
-          <ul class="mt-4 flex flex-wrap items-center gap-2 text-sm">
-            {post.data.tags.map((tag: string) => (
-              <li>
-                <a
-                  href={`/tags/${slugify(tag)}/`}
-                  class="inline-block rounded-md bg-light px-3 py-1 font-medium text-dark transition hover:text-primary"
-                >
-                  #{humanize(tag)}
-                </a>
-              </li>
-            ))}
-          </ul>
-        )}
+                ))}
+                <span aria-hidden="true">·</span>
+                <time>{dateFormat(post.data.date!)}</time>
+              </div>
+              {post.data.tags && post.data.tags.length > 0 && (
+                <ul class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+                  {post.data.tags.map((tag: string) => (
+                    <li>
+                      <a
+                        href={`/tags/${slugify(tag)}/`}
+                        class="inline-block rounded-md bg-[#F3F7FC] px-2.5 py-1 text-[13px] font-medium text-[#334155] transition hover:bg-[#EBF3FA] hover:text-[#35669A]"
+                      >
+                        #{humanize(tag)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </article>
         </div>
-        </article>
-      </div>
-    ))
+      );
+    })
   }
 </div>

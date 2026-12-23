@@ -2,20 +2,24 @@
 import Base from "@/layouts/Base.astro";
 import { getTaxonomyWithCounts } from "@/lib/taxonomyParser.astro";
 import { humanize } from "@/lib/utils/textConverter";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import dateFormat from "@/lib/utils/dateFormat";
+import { sortByDate } from "@/lib/utils/sortFunctions";
 
 const categories = await getTaxonomyWithCounts("posts", "categories");
+const recentPosts = sortByDate(await getSinglePage("posts")).slice(0, 5);
 
 import { BiCategoryAlt } from "react-icons/bi";
 ---
 
 <Base title="카테고리">
-  <section class="section pb-16">
+  <section class="section pb-12">
     <div class="container surface py-8 md:py-10">
       <h1 class="page-heading">카테고리</h1>
-      <p class="mx-auto -mt-4 mb-8 max-w-[560px] text-center text-[13px] leading-snug text-[#64748B] md:text-base">
+      <p class="-mt-4 mb-8 max-w-[560px] text-[15px] leading-relaxed text-[#475569]">
         주제별로 글을 모아 볼 수 있어요.
       </p>
-      <ul class="flex flex-wrap justify-center gap-2.5">
+      <ul class="flex flex-wrap gap-2.5">
         {
           categories.map((category) => (
             <li>
@@ -33,6 +37,26 @@ import { BiCategoryAlt } from "react-icons/bi";
           ))
         }
       </ul>
+      <div class="mt-10 border-t border-[#E8EEF5] pt-7">
+        <h2 class="mb-4 text-lg font-bold text-[#0F172A]">최근 글</h2>
+        <ul class="space-y-2.5">
+          {
+            recentPosts.map((post) => (
+              <li>
+                <a
+                  href={`/blog/${post.id}/`}
+                  class="text-[15px] font-medium text-[#334155] transition hover:text-primary"
+                >
+                  {post.data.title}
+                </a>
+                <span class="ml-2 text-[13px] text-[#475569]">
+                  {dateFormat(post.data.date!)}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
 </Base>

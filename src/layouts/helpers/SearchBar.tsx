@@ -63,23 +63,96 @@ export default function SearchBar({ searchList }: Props) {
     }
   }, [inputVal]);
 
+  const suggestions = Array.from(
+    new Set(
+      searchList.flatMap((item) => [
+        ...(item.data.categories ?? []),
+        ...(item.data.tags ?? []),
+      ]),
+    ),
+  ).slice(0, 6);
+  const recentPosts = [...searchList]
+    .sort(
+      (a, b) =>
+        new Date(b.data.date).getTime() - new Date(a.data.date).getTime(),
+    )
+    .slice(0, 5);
+
   return (
-    <div className="min-h-[45vh]">
-      <input
-        className="form-input w-full text-center"
-        placeholder="검색어를 입력해 주세요"
-        type="text"
-        name="search"
-        value={inputVal}
-        onChange={handleChange}
-        autoComplete="off"
-        autoFocus
-        ref={inputRef}
-      />
+    <div>
+      <form
+        role="search"
+        onSubmit={(e) => e.preventDefault()}
+        className="flex flex-col gap-2 sm:flex-row"
+      >
+        <label htmlFor="blog-search" className="sr-only">
+          검색어
+        </label>
+        <input
+          id="blog-search"
+          className="form-input w-full flex-1 text-left text-[#1E293B] placeholder:text-[#64748B]"
+          placeholder="제목, 카테고리, 태그로 검색해 보세요"
+          type="search"
+          name="search"
+          value={inputVal}
+          onChange={handleChange}
+          autoComplete="off"
+          autoFocus
+          ref={inputRef}
+        />
+        <button
+          type="submit"
+          className="shrink-0 rounded-lg bg-[#35669A] px-6 py-3 font-semibold text-white transition hover:bg-[#2B5784]"
+        >
+          검색
+        </button>
+      </form>
+
+      {suggestions.length > 0 && (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="text-sm font-semibold text-[#334155]">추천 검색어</span>
+          {suggestions.map((keyword) => (
+            <button
+              key={keyword}
+              type="button"
+              onClick={() => setInputVal(keyword)}
+              className="rounded-full bg-[#EBF3FA] px-3 py-1 text-sm font-medium text-[#35669A] transition hover:bg-[#DCEBF8]"
+            >
+              {keyword}
+            </button>
+          ))}
+        </div>
+      )}
 
       {inputVal.length > 1 && (
-        <div className="my-6 text-center">
-          '{inputVal}' 검색 결과 {searchResults?.length ?? 0}건
+        <div className="my-6 text-[15px] text-[#334155]" aria-live="polite">
+          ‘{inputVal}’ 검색 결과 {searchResults?.length ?? 0}건
+          {(searchResults?.length ?? 0) === 0 && (
+            <span className="mt-1 block text-sm text-[#475569]">
+              다른 단어로 검색하거나 아래 최근 글을 확인해 보세요.
+            </span>
+          )}
+        </div>
+      )}
+
+      {inputVal.length <= 1 && recentPosts.length > 0 && (
+        <div className="mt-10 border-t border-[#E8EEF5] pt-7">
+          <h2 className="mb-4 text-lg font-bold text-[#0F172A]">최근 글</h2>
+          <ul className="space-y-2.5">
+            {recentPosts.map((item) => (
+              <li key={item.slug}>
+                <a
+                  href={`/${item.slug}`}
+                  className="text-[15px] font-medium text-[#334155] transition hover:text-primary"
+                >
+                  {item.data.title}
+                </a>
+                <span className="ml-2 text-[13px] text-[#475569]">
+                  {dateFormat(item.data.date)}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
@@ -92,7 +165,7 @@ export default function SearchBar({ searchList }: Props) {
                 className="rounded-lg block hover:text-primary overflow-hidden group"
               >
                 <img
-                  className="group-hover:scale-[1.03] transition duration-300 w-full"
+                  className="aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-[1.03]"
                   src={item.data.image}
                   alt={item.data.title}
                   width={445}
@@ -101,7 +174,7 @@ export default function SearchBar({ searchList }: Props) {
               </a>
             )}
 
-            <ul className="mt-6 mb-4 flex flex-wrap items-center text-text">
+            <ul className="mt-4 mb-2 flex flex-wrap items-center text-sm text-[#475569]">
               <li className="mr-5 flex items-center flex-wrap font-medium">
                 <BiCalendarEdit className="mr-1 h-5 w-5 text-gray-600" />
                 <>{dateFormat(item.data.date)}</>
@@ -134,7 +207,7 @@ export default function SearchBar({ searchList }: Props) {
                 {item.data.title}
               </a>
             </h3>
-            <p className="text-text line-clamp-2">
+            <p className="line-clamp-2 text-[15px] leading-relaxed text-[#334155]">
               {item.data.description ?? ""}
             </p>
           </div>

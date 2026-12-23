@@ -4,20 +4,74 @@ import config from "@/config/config.json";
 import Base from "@/layouts/Base.astro";
 import Pagination from "@/layouts/components/Pagination.astro";
 import { getSinglePage } from "@/lib/contentParser.astro";
+import { getTaxonomyWithCounts } from "@/lib/taxonomyParser.astro";
 import { sortByDate } from "@/lib/utils/sortFunctions";
+import { humanize } from "@/lib/utils/textConverter";
 
 const posts = await getSinglePage("posts");
 const sortedPosts = sortByDate(posts);
 const totalPages = Math.ceil(posts.length / config.settings.pagination);
 const currentPosts = sortedPosts.slice(0, config.settings.pagination);
+const categories = await getTaxonomyWithCounts("posts", "categories");
 ---
 
 <Base>
-  <section class="section pt-2 pb-16 md:pt-2.5">
+  <section class="section pt-5 pb-12 md:pt-7">
     <div class="container">
-      <p class="mb-2 text-sm leading-5 text-[#475569]">
-        일상 · IT · 그리고 가끔 드는 생각 기록
-      </p>
+      <div
+        class="mb-7 grid grid-cols-[56px_1fr] items-center gap-x-4 gap-y-4 rounded-2xl bg-white px-5 py-5 ring-1 ring-[#E8EEF5] shadow-[0_1px_3px_rgba(15,23,42,0.05)] sm:flex sm:flex-row sm:px-6"
+      >
+        <img
+          src="/images/kimboojang-avatar.jpg"
+          alt="김부장"
+          width="72"
+          height="72"
+          class="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-[#E3E9F2] sm:h-[72px] sm:w-[72px]"
+        />
+        <div class="min-w-0 flex-1">
+          <p class="text-base font-bold text-[#0F172A]">잉구탱구</p>
+          <p class="mt-1 text-sm leading-relaxed text-[#334155] sm:text-[15px]">
+            일상, IT, 그리고 가끔 드는 생각들을 편하게 적어 두는 공간입니다.
+          </p>
+        </div>
+        <div class="col-span-2 flex shrink-0 flex-wrap gap-2 sm:col-auto">
+          <a
+            href="/about/"
+            class="rounded-full border border-[#C7DCEF] px-4 py-2 text-sm font-semibold text-[#35669A] transition hover:bg-[#EBF3FA]"
+            >소개</a
+          >
+          <a
+            href="/rss.xml"
+            class="rounded-full bg-[#35669A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2B5784]"
+            >RSS 구독</a
+          >
+        </div>
+      </div>
+
+      {
+        categories.length > 0 && (
+          <nav aria-label="카테고리" class="mb-8 flex flex-wrap gap-2">
+            {categories.map((category) => (
+              <a
+                href={`/categories/${category.name}/`}
+                class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-[#334155] ring-1 ring-[#E3E9F2] transition hover:bg-[#EBF3FA] hover:text-[#35669A]"
+              >
+                {humanize(category.name)}
+                <span class="rounded-full bg-[#EBF3FA] px-2 py-0.5 text-xs font-bold text-[#35669A]">
+                  {category.count}
+                </span>
+              </a>
+            ))}
+          </nav>
+        )
+      }
+
+      <div class="mb-5 flex items-end justify-between gap-4">
+        <h1 class="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-[28px]">
+          최근 글
+        </h1>
+        <p class="text-sm text-[#475569]">총 {posts.length}편</p>
+      </div>
       <Posts posts={currentPosts} className="mb-0" />
       <Pagination currentPage={1} totalPages={totalPages} />
     </div>

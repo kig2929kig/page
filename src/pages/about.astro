@@ -10,7 +10,7 @@ const { title, meta_title, image, what_i_do } = entry.data;
 ---
 
 <Base title={title} meta_title={meta_title} image={image}>
-  <section class="section pb-6 md:pb-8">
+  <section class="section pb-5 md:pb-6">
     <div class="container surface py-8 md:py-10">
       <h1 set:html={markdownify(title)} class="page-heading" />
       <div class="row md:gx-4 items-center">
@@ -20,10 +20,10 @@ const { title, meta_title, image, what_i_do } = entry.data;
               <div class="img-cover mb-8 sm:mb-0">
                 <img
                   src={image}
-                  width={295}
-                  height={295}
+                  width={220}
+                  height={220}
                   alt="잉구탱구"
-                  class="rounded-lg w-full max-w-[280px] mx-auto aspect-square object-cover"
+                  class="rounded-2xl w-full max-w-[200px] mx-auto aspect-square object-cover"
                 />
               </div>
             )
@@ -52,15 +52,19 @@ const { title, meta_title, image, what_i_do } = entry.data;
     </div>
   </section>
 
-  <section class="section pt-0 pb-16">
+  <section class="section pt-0 pb-12">
     <div class="container surface py-8 md:py-10">
       <h2 class="page-heading text-xl sm:text-2xl">{what_i_do.title}</h2>
-      <div class="row justify-center gy-4 text-center">
+      <div class="row gy-4 text-left">
         {
           what_i_do.items.map((item: any) => (
             <div class="lg:col-4 md:col-6">
-              <h3 class="text-dark font-bold mb-3 h4">{item.title}</h3>
-              <p>{item.description}</p>
+              <div class="h-full rounded-2xl bg-[#F8FAFC] px-5 py-5 ring-1 ring-[#E8EEF5]">
+                <h3 class="mb-2 text-lg font-bold text-[#0F172A]">{item.title}</h3>
+                <p class="text-[15px] leading-relaxed text-[#334155]">
+                  {item.description}
+                </p>
+              </div>
             </div>
           ))
         }

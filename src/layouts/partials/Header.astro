@@ -31,7 +31,7 @@ const isActive = (url: string) => {
 };
 ---
 
-<header class="header relative border-b border-[#EEF2F7] bg-white py-4">
+<header class="header relative border-b border-[#EEF2F7] bg-white py-2.5">
   <nav class="navbar container">
     <!-- logo -->
     <div class="order-0">
@@ -108,7 +108,14 @@ const isActive = (url: string) => {
               <li class="nav-item">
                 <a
                   href={menu.url}
-                  class:list={["nav-link block", { "is-active": isActive(menu.url) }]}
+                  class:list={[
+                    "nav-link block",
+                    { "is-active": isActive(menu.url) },
+                    {
+                      "nav-link-secondary":
+                        menu.url === "/calendar/" || menu.url === "/resources/",
+                    },
+                  ]}
                   aria-current={isActive(menu.url) ? "page" : undefined}
                 >
                   {menu.name}
@@ -121,12 +128,13 @@ const isActive = (url: string) => {
     </ul>
     <div class="order-1 ml-auto flex md:order-2 md:ml-0">
       <a
-        class="mr-4 inline-block cursor-pointer p-2 text-xl text-dark transition hover:text-primary md:mr-0"
+        class="mr-1 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-2 text-base font-semibold text-[#334155] transition hover:bg-[#EBF3FA] hover:text-primary md:mr-0"
         href="/search/"
         title="검색"
         aria-label="검색"
       >
-        <IoSearch />
+        <IoSearch className="text-xl" />
+        <span class="hidden text-sm min-[420px]:inline">검색</span>
       </a>
     </div>
   </nav>

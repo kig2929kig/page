@@ -16,7 +16,11 @@
 }
 
 .nav-link {
-  @apply p-3 text-lg font-semibold text-dark transition hover:text-primary md:px-3 md:py-4 lg:px-4;
+  @apply p-3 text-[17px] font-semibold text-dark transition hover:text-primary md:px-2.5 md:py-2.5 lg:px-3.5;
+}
+
+.nav-link-secondary {
+  @apply font-medium text-[#475569];
 }
 
 /* desktop active route: pastel blue text with a sleek 2px rounded indicator */
@@ -33,7 +37,7 @@
     content: "";
     position: absolute;
     left: 50%;
-    bottom: 7px;
+    bottom: 2px;
     width: 18px;
     height: 2px;
     border-radius: 9999px;

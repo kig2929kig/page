@@ -1,30 +1,28 @@
 ---
 import config from "@/config/config.json";
-const { logo, logo_text, logo_headline, title } = config.site;
-const headline = logo_headline || "로그아웃";
-const tagline = logo_text || title;
+const { logo, title } = config.site;
 ---
 
 <a
   href="/"
-  class="navbar-brand group flex items-center gap-2.5 sm:gap-3"
-  aria-label={`${headline} — ${tagline}`}
+  class="navbar-brand group flex min-w-0 items-center gap-2.5 sm:gap-3"
+  aria-label={`${title} 홈`}
 >
   <img
     src={logo}
     alt=""
-    width="36"
-    height="36"
-    class="h-9 w-9 rounded-full object-cover ring-2 ring-light"
+    width="40"
+    height="40"
+    class="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-light"
   />
   <span class="flex min-w-0 flex-col">
     <span
-      class="brand-headline text-lg leading-tight font-bold tracking-tight text-[#0F172A] transition-colors group-hover:text-primary sm:text-[21px]"
-      >{headline}</span
+      class="truncate text-[17px] leading-tight font-bold tracking-tight text-[#0F172A] transition-colors group-hover:text-primary min-[420px]:text-[19px] sm:text-[22px]"
+      >{title}</span
     >
     <span
-      class="brand-tagline text-[11px] leading-tight font-medium whitespace-nowrap text-[#64748B] sm:text-xs"
-      >{tagline}</span
+      class="truncate text-[11px] leading-tight font-medium text-[#475569] sm:text-xs"
+      >로그아웃 · 퇴근하고 싶어 오늘도 버티는 중</span
     >
   </span>
 </a>

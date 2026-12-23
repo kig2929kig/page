@@ -21,7 +21,7 @@ export const getTaxonomy = async (collection: any, name: string) => {
 export const getTaxonomyWithCounts = async (collection: any, name: string) => {
   const singlePages = await getSinglePage(collection);
   const counts = new Map<string, number>();
-  for (const page of singlePages) {
+  for (const page of singlePages as any[]) {
     const values: string[] = page.data[name] ?? [];
     const uniqueSlugs = new Set(
       values.map((value: string) => slugify(value)!).filter(Boolean),

@@ -2,7 +2,7 @@
   "colors": {
     "default": {
       "theme_color": {
-        "primary": "#4A7FB5",
+        "primary": "#35669A",
         "body": "#F8FAFC",
         "border": "#E3E9F2",
         "light": "#F3F7FC",
@@ -11,7 +11,7 @@
       "text_color": {
         "text": "#475569",
         "text-dark": "#1E2A44",
-        "text-light": "#64748B"
+        "text-light": "#475569"
       }
     }
   },
