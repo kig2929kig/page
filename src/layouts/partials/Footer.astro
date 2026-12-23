@@ -6,16 +6,16 @@ import social from "@/config/social.json";
 import { markdownify } from "@/lib/utils/textConverter";
 ---
 
-<footer class="section bg-dark">
+<footer class="bg-dark py-8">
   <div class="container text-center">
     {/* footer menu */}
-    <ul class="mb-8 space-x-4">
+    <ul class="mb-3 space-x-4">
       {
         menu.footer.map((menu) => (
           <li class="inline-block">
             <a
               href={menu.url}
-              class="p-4 text-white/75 hover:text-white transition-all"
+              class="px-3 py-1 text-white/75 hover:text-white transition-all"
             >
               {menu.name}
             </a>
@@ -24,8 +24,8 @@ import { markdownify } from "@/lib/utils/textConverter";
       }
     </ul>
     {/* social icons */}
-    <Social source={social.main} className="social-icons mb-8" />
+    <Social source={social.main} className="social-icons mb-3" />
     {/* copyright */}
-    <p set:html={markdownify(config.params.copyright)} class="text-white/75" />
+    <p set:html={markdownify(config.params.copyright)} class="text-sm text-white/75" />
   </div>
 </footer>

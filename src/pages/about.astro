@@ -10,8 +10,8 @@ const { title, meta_title, image, what_i_do } = entry.data;
 ---
 
 <Base title={title} meta_title={meta_title} image={image}>
-  <section class="section">
-    <div class="container">
+  <section class="section pb-6 md:pb-8">
+    <div class="container surface py-8 md:py-10">
       <div class="row md:gx-4 items-center">
         <div class="sm:col-5 md:col-4">
           {
@@ -53,8 +53,8 @@ const { title, meta_title, image, what_i_do } = entry.data;
     </div>
   </section>
 
-  <section class="section pt-0">
-    <div class="container">
+  <section class="section pt-0 pb-16">
+    <div class="container surface py-8 md:py-10">
       <h2 class="page-heading mb-20 h3">{what_i_do.title}</h2>
       <div class="row justify-center gy-4 text-center">
         {

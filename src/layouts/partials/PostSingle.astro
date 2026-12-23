@@ -20,12 +20,12 @@ const { title, description, authors, categories, image, date, tags } =
 const imageDims = image ? imageDimensions(image, 1344) : null;
 ---
 
-<section class="section">
-  <div class="container">
+<section class="section pb-16">
+  <div class="container surface py-8 md:py-10">
     <article class="row justify-center">
-      <div class="md:col-10 text-center">
+      <div class="col-12 text-left">
         <h1 set:html={markdownify(title)} class="h2" />
-        <ul class="mt-4 flex flex-wrap items-center justify-center text-text">
+        <ul class="-ml-3 mt-4 flex flex-wrap items-center text-text">
           <li class="mx-3">
             {
               allAuthors
@@ -93,8 +93,8 @@ const imageDims = image ? imageDimensions(image, 1344) : null;
         }
       </div>
 
-      <div class="md:col-10">
-        <div class="content mb-16 text-left">
+      <div class="col-12 mt-2">
+        <div class="content mb-12 text-left">
           <Content />
         </div>
         <div class="flex flex-wrap items-center justify-between">

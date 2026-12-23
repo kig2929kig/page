@@ -3,15 +3,15 @@
     "default": {
       "theme_color": {
         "primary": "#4A7FB5",
-        "body": "#ffffff",
+        "body": "#F8FAFC",
         "border": "#E3E9F2",
         "light": "#F3F7FC",
         "dark": "#1E2A44"
       },
       "text_color": {
-        "text": "#59657A",
+        "text": "#475569",
         "text-dark": "#1E2A44",
-        "text-light": "#96A2B5"
+        "text-light": "#64748B"
       }
     }
   },

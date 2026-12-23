@@ -15,8 +15,8 @@ const searchList = posts.map((item) => ({
 ---
 
 <Base title="검색">
-  <section class="section">
-    <div class="container">
+  <section class="section pb-16">
+    <div class="container surface py-8 md:py-10">
       <h1 class="h2 page-heading">검색</h1>
       <SearchBar client:load searchList={searchList} />
     </div>

@@ -13,9 +13,12 @@ const currentPosts = sortedPosts.slice(0, config.settings.pagination);
 ---
 
 <Base>
-  <section class="section">
+  <section class="section pt-2 pb-16 md:pt-3">
     <div class="container">
-      <Posts posts={currentPosts} className="mb-16" />
+      <p class="mb-2 text-sm leading-5 text-[#475569]">
+        일상 · IT · 그리고 가끔 드는 생각 기록
+      </p>
+      <Posts posts={currentPosts} className="mb-0" />
       <Pagination currentPage={1} totalPages={totalPages} />
     </div>
   </section>
