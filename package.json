@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/fetch-calendar.mjs",
+    "prebuild": "node scripts/fetch-calendar.mjs && node scripts/decode-hero.mjs",
     "build": "astro build",
     "calendar:fetch": "node scripts/fetch-calendar.mjs",
     "preview": "astro preview",

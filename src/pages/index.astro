@@ -16,60 +16,51 @@ const categories = await getTaxonomyWithCounts("posts", "categories");
 ---
 
 <Base>
-  <section class="section pt-5 pb-12 md:pt-7">
+  <section class="section pt-4 pb-12 md:pt-6">
     <div class="container">
       <div
-        class="mb-7 grid grid-cols-[48px_1fr] items-center gap-x-4 gap-y-4 rounded-2xl bg-white px-5 py-5 ring-1 ring-[#E8EEF5] shadow-[0_1px_3px_rgba(15,23,42,0.05)] sm:flex sm:flex-row sm:px-6"
+        class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-full bg-white py-2 pr-2 pl-5 ring-1 ring-[#E8EEF5]"
       >
-        <img
-          src="/images/kimboojang-avatar.jpg"
-          alt="김부장"
-          width="52"
-          height="52"
-          class="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-[#E3E9F2] sm:h-[52px] sm:w-[52px]"
-        />
-        <div class="min-w-0 flex-1">
-          <p class="text-base font-bold text-[#0F172A]">잉구탱구</p>
-          <p class="mt-1 text-sm leading-relaxed text-[#334155] sm:text-[15px]">
-            일상, IT, 그리고 가끔 드는 생각들을 편하게 적어 두는 공간입니다.
-          </p>
-        </div>
-        <div class="col-span-2 flex shrink-0 flex-wrap gap-2 sm:col-auto">
-          <a
-            href="/about/"
-            class="rounded-full border border-[#C7DCEF] px-4 py-2 text-sm font-semibold text-[#35669A] transition hover:bg-[#EBF3FA]"
-            >소개</a
-          >
-          <a
-            href="/rss.xml"
-            class="rounded-full bg-[#35669A] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#2B5784]"
-            >RSS 구독</a
-          >
-        </div>
+        <p class="min-w-0 flex-1 truncate text-sm text-[#334155]">
+          <span class="font-bold text-[#0F172A]">잉구탱구</span>
+          <span class="mx-1.5 text-[#C7DCEF]">·</span>
+          일상, IT, 그리고 가끔 드는 생각 기록
+        </p>
+        <a
+          href="/about/"
+          class="shrink-0 rounded-full px-3 py-1.5 text-sm font-semibold text-[#35669A] transition hover:bg-[#EBF3FA]"
+          >소개</a
+        >
+        <a
+          href="/rss.xml"
+          class="shrink-0 rounded-full bg-[#35669A] px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-[#2B5784]"
+          >RSS 구독</a
+        >
       </div>
 
-      {
-        categories.length > 0 && (
-          <nav aria-label="카테고리" class="mb-8 flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <a
-                href={`/categories/${category.name}/`}
-                class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-[#334155] ring-1 ring-[#E3E9F2] transition hover:bg-[#EBF3FA] hover:text-[#35669A]"
-              >
-                {humanize(category.name)}
-                <span class="rounded-full bg-[#EBF3FA] px-2 py-0.5 text-xs font-bold text-[#35669A]">
-                  {category.count}
-                </span>
-              </a>
-            ))}
-          </nav>
-        )
-      }
-
-      <div class="mb-5 flex items-end justify-between gap-4">
-        <h1 class="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-[28px]">
-          최근 글
-        </h1>
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h1 class="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-[28px]">
+            최근 글
+          </h1>
+          {
+            categories.length > 0 && (
+              <nav aria-label="카테고리" class="flex flex-wrap gap-1.5">
+                {categories.map((category) => (
+                  <a
+                    href={`/categories/${category.name}/`}
+                    class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[13px] font-semibold text-[#334155] ring-1 ring-[#E3E9F2] transition hover:bg-[#EBF3FA] hover:text-[#35669A]"
+                  >
+                    {humanize(category.name)}
+                    <span class="rounded-full bg-[#EBF3FA] px-1.5 py-px text-[11px] font-bold text-[#35669A]">
+                      {category.count}
+                    </span>
+                  </a>
+                ))}
+              </nav>
+            )
+          }
+        </div>
         <p class="text-sm text-[#475569]">총 {posts.length}편</p>
       </div>
       <Posts posts={currentPosts} className="mb-0" />
