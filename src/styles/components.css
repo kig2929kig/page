@@ -98,6 +98,8 @@
   @apply prose-img:rounded-lg;
   font-size: 17px;
   line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   --tw-prose-body: #1e293b;
   --tw-prose-headings: #0f172a;
   @apply prose-table:relative prose-table:overflow-hidden prose-table:rounded-lg prose-table:before:absolute prose-table:before:left-0 prose-table:before:top-0 prose-table:before:h-full prose-table:before:w-full prose-table:before:rounded-[inherit] prose-table:before:border prose-table:before:border-border prose-table:before:content-[""];
@@ -125,6 +127,24 @@
   line-height: 1.45;
   font-weight: 600;
   color: #1e293b;
+}
+
+.content p,
+.content li,
+.content h2,
+.content h3,
+.content h4,
+.content blockquote,
+.content td,
+.content th {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.content h2,
+.content h3,
+.content h4 {
+  text-wrap: balance;
 }
 
 .content p,
