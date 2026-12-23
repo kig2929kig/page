@@ -1,137 +1,72 @@
 ---
-import { getCollection } from "astro:content";
-import { getRelativeLocaleUrl } from "astro:i18n";
-import IconRss from "@/assets/icons/IconRss.svg";
-import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
-import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header.astro";
-import Footer from "@/components/Footer.astro";
-import Socials from "@/components/Socials.astro";
-import Card from "@/components/Card.astro";
-import LinkButton from "@/components/LinkButton.astro";
-import { getSortedPosts } from "@/utils/getSortedPosts";
-import { useTranslations } from "@/i18n";
-import config from "@/config";
+import PostCard from "@components/PostCard.astro";
+import CardGroup from "@components/temple/CardGroup.astro";
+import MainCard from "@components/MainCard.astro";
+import { SITE_DESCRIPTION, SITE_TAB } from "@config";
+import type { Post } from "@interfaces/data";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import { getAllPosts, getPostsWithStats, sortPostsByDate } from "@utils/blogUtils";
+import { Icon } from "astro-icon/components";
 
-const { socials, posts: postsConfig } = config;
-
-const locale = Astro.currentLocale ?? config.site.lang;
-const t = useTranslations(locale);
-
-const posts = await getCollection("posts");
-const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
-const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
-const homePath = getRelativeLocaleUrl(locale, "");
+const posts: Post[] = (await getPostsWithStats(sortPostsByDate(await getAllPosts()))).slice(0, 4);
 ---
 
-<Layout>
-  <Header />
-  <main
-    id="main-content"
-    data-layout="index"
-    data-home-path={homePath}
-    class="app-layout my-1"
+<BaseLayout title={SITE_TAB}>
+  <MainCard
+    title={SITE_TAB}
+    description={SITE_DESCRIPTION}
+    image="/og.jpg"
+    infoIcon="lucide:info"
   >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        영혼이 반쯤 빠진 김부장
-      </h1>{" "}
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block"
-        aria-label="RSS 피드"
-        title="RSS 피드"
-      >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS 피드</span>
-      </a>
-
-      <p>
-        일상, IT, 그리고 가끔 드는 생각들을 편하게 적어 두는 공간입니다.
-        거창한 이야기보다는 지나가다 한 번쯤 떠올리는 것들을 조용히 남겨
-        둡니다.
+    <div class="space-y-6">
+      <p class="text-base leading-8 text-base-content/80">
+        일상의 잔잔한 기록부터 IT 이야기, 문득 드는 생각까지 — 거창하지 않아도 괜찮으니
+        편하게 적어 두는 공간입니다. 천천히 둘러보다 가세요.
       </p>
-      <p class="mt-2">
-        새 글은{" "}
-        <LinkButton
-          class="hover:text-accent underline decoration-dashed underline-offset-4"
-          href={getRelativeLocaleUrl(locale, "posts")}
-        >
-          글 목록
-        </LinkButton>
-        에서 차곡차곡 모아 볼 수 있습니다.
-      </p>
-      {
-        socials.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
-            </div>
-            <Socials />
-          </div>
-        )
-      }
-    </section>
-
-    {
-      featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-border border-b": recentPosts.length > 0 },
-          ]}
-        >
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.featured}
-          </h2>
-          <ul>
-            {featuredPosts.map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">
-            {t.home.recentPosts}
-          </h2>
-          <ul>
-            {recentPosts.slice(0, postsConfig.perIndex).map(data => (
-              <Card variant="h3" {...data} />
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    <div class="my-8 text-center">
-      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
-        {t.home.allPosts}
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
-      </LinkButton>
+      <div class="flex flex-wrap gap-3">
+        <a href="/blog" class="btn btn-primary gap-2">
+          <Icon name="lucide:book-open" class="w-5 h-5" />
+          <span>글 보러 가기</span>
+        </a>
+        <a href="/about" class="btn btn-outline gap-2">
+          <Icon name="lucide:user" class="w-5 h-5" />
+          <span>소개 보기</span>
+        </a>
+      </div>
     </div>
-  </main>
-  <Footer />
-</Layout>
+  </MainCard>
 
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const indexLayout = (document.querySelector("#main-content") as HTMLElement)
-      ?.dataset;
-    const baseRoot = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-    if (indexLayout?.layout) {
-      sessionStorage.setItem("backUrl", indexLayout.homePath ?? baseRoot);
-    }
-  });
-</script>
+  {
+    posts.length > 0 && (
+      <>
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-xl font-bold flex items-center gap-2">
+            <Icon name="lucide:pen-line" class="w-5 h-5 text-primary" />
+            <span>최근 글</span>
+          </h2>
+          <a href="/blog" class="btn btn-ghost btn-sm gap-1">
+            <span>전체 글</span>
+            <Icon name="lucide:arrow-right" class="w-4 h-4" />
+          </a>
+        </div>
+        <CardGroup cols="1">
+          {posts.map((blog: Post, index: number) => (
+            <PostCard
+              priority={index === 0}
+              title={blog.data.title}
+              image={blog.data.image}
+              description={blog.data.description}
+              url={"/blog/" + blog.id}
+              pubDate={blog.data.pubDate}
+              badge={blog.data.badge}
+              categories={blog.data.categories}
+              tags={blog.data.tags}
+              word={blog.remarkPluginFrontmatter.totalCharCount}
+              time={blog.remarkPluginFrontmatter.readingTime}
+            />
+          ))}
+        </CardGroup>
+      </>
+    )
+  }
+</BaseLayout>

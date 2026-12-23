@@ -1,8 +1,9 @@
 # build output
 dist/
-
 # generated types
 .astro/
+# generated daisyUI theme list (see src/integration/updateConfig.ts)
+src/styles/daisyui-themes.css
 
 # dependencies
 node_modules/
@@ -12,6 +13,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
 
 # environment variables
 .env
@@ -24,10 +26,7 @@ pnpm-debug.log*
 .idea/
 
 # pagefind
-public/pagefind
+public/pagefind/
 
-# pnpm
-.pnpm-store
-
-# docker compose
-compose.override.yaml
+# local pnpm store
+.pnpm-store/

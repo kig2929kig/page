@@ -1,22 +1,93 @@
-import rss from "@astrojs/rss";
+import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
-import { getSortedPosts } from "@/utils/getSortedPosts";
-import { getPostUrl } from "@/utils/getPostPaths";
-import config from "@/config";
+import rss from "@astrojs/rss";
+import {
+  SITE_DESCRIPTION,
+  SITE_LANGUAGE,
+  SITE_TAB,
+  SITE_TITLE,
+  USER_SITE,
+} from "@config";
+import type { APIContext } from "astro";
 
-export async function GET() {
-  const posts = await getCollection("posts");
-  const sortedPosts = getSortedPosts(posts);
+function replacePath(content: string, siteUrl: string): string {
+  return content.replaceAll(
+    /(src|img|r|l|href)="([^"]+)"/g,
+    (match, attr, src) => {
+      if (
+        !src.startsWith("http") &&
+        !src.startsWith("//") &&
+        !src.startsWith("data:") &&
+        !src.startsWith("#")
+      ) {
+        return `${attr}="${new URL(src, siteUrl).toString()}"`;
+      }
+      return match;
+    },
+  );
+}
+
+function toUtcDate(date: Date): Date {
+  return new Date(
+    Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()),
+  );
+}
+
+export async function GET(context: APIContext) {
+  const siteUrl = context.site ? new URL(context.site) : new URL(USER_SITE);
+  const allPosts = await getCollection("blog");
+  // Filter out draft posts in production mode
+  const posts = import.meta.env.PROD
+    ? allPosts.filter((post: CollectionEntry<"blog">) => !post.data.draft)
+    : allPosts;
+  const sortedPosts = posts.sort(
+    (a: CollectionEntry<"blog">, b: CollectionEntry<"blog">) =>
+      new Date(b.data.pubDate).getTime() - new Date(a.data.pubDate).getTime(),
+  );
+
+  const items = await Promise.all(
+    sortedPosts.map(async (blog: CollectionEntry<"blog">) => {
+      const {
+        data: { title, description, pubDate },
+        body,
+      } = blog;
+
+      let content = "No content available.";
+      if (body) {
+        const renderedHtml = blog.rendered?.html;
+        content = renderedHtml
+          ? replacePath(renderedHtml, siteUrl.toString())
+          : "No content available.";
+      }
+
+      const postURL = new URL(`/blog/${blog.id}/`, siteUrl);
+
+      return {
+        title,
+        description,
+        link: postURL.toString(),
+        guid: postURL.toString(),
+        content: `${content} <blockquote>이 내용은 RSS용으로 자동 변환된 요약본이라 서식이 다를 수 있습니다. 원문은 <a href="${postURL}">${postURL}</a> 에서 확인해 주세요.</blockquote>`,
+        customData: `
+        <dc:creator><![CDATA[${SITE_TAB}]]></dc:creator>
+        <pubDate>${toUtcDate(pubDate).toUTCString()}</pubDate>
+      `,
+      };
+    }),
+  );
 
   return rss({
-    title: config.site.title,
-    description: config.site.description,
-    site: config.site.url,
-    items: sortedPosts.map(({ data, id, filePath }) => ({
-      link: getPostUrl(id, filePath, config.site.lang),
-      title: data.title,
-      description: data.description,
-      pubDate: new Date(data.modDatetime ?? data.pubDatetime),
-    })),
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    site: siteUrl,
+    items,
+    customData: `
+      <language>${SITE_LANGUAGE}</language>
+    `,
+    xmlns: {
+      dc: "http://purl.org/dc/elements/1.1/",
+      content: "http://purl.org/rss/1.0/modules/content/",
+      atom: "http://www.w3.org/2005/Atom",
+    },
   });
 }
