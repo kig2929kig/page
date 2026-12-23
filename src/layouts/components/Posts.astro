@@ -29,7 +29,7 @@ const { className, posts, fluid } = Astro.props;
         <div class={featured ? "col-12" : "col-12 sm:col-6"}>
           <article
             class:list={[
-              "h-full overflow-hidden rounded-2xl bg-white ring-1 ring-[#E8EEF5] shadow-[0_1px_3px_rgba(15,23,42,0.05)]",
+              "group/card h-full overflow-hidden rounded-3xl bg-white ring-1 ring-[#E3E9F2] shadow-[0_8px_30px_rgba(53,102,154,0.07)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(53,102,154,0.13)]",
               featured && "md:grid md:grid-cols-2 md:items-center",
             ]}
           >
@@ -87,7 +87,7 @@ const { className, posts, fluid } = Astro.props;
                   ? post.data.description
                   : plainify(post.body ?? "")}
               </p>
-              <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#475569]">
+              <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-[#334155]">
                 {postAuthors.map((author) => (
                   <a
                     href="/about/"
