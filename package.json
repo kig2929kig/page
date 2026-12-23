@@ -9,7 +9,9 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/fetch-calendar.mjs",
     "build": "astro build",
+    "calendar:fetch": "node scripts/fetch-calendar.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "format": "prettier -w ."

@@ -5,6 +5,10 @@
       "url": "/"
     },
     {
+      "name": "일정",
+      "url": "/calendar/"
+    },
+    {
       "name": "소개",
       "url": "/about/"
     },

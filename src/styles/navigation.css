@@ -17,11 +17,11 @@
 }
 
 .nav-item {
-  @apply mx-1;
+  @apply mx-1 md:mx-0.5 lg:mx-1;
 }
 
 .nav-link {
-  @apply p-3 text-lg font-semibold text-dark transition hover:text-primary md:p-4;
+  @apply p-3 text-lg font-semibold text-dark transition hover:text-primary md:px-3 md:py-4 lg:px-4;
 }
 
 .nav-dropdown-list {

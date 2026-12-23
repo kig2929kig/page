@@ -1,0 +1,73 @@
+---
+import Calendar from "@/components/Calendar";
+import calendarConfig from "@/config/calendar.json";
+import type { CalendarEventItem, CalendarPostItem } from "@/lib/calendar/types";
+import {
+  dateKeyInTimeZone,
+  getSeoulTodayKey,
+  timeInTimeZone,
+} from "@/lib/calendar/ics";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import Base from "@/layouts/Base.astro";
+import calendarSnapshot from "@/data/calendar-events.json";
+
+const posts = await getSinglePage("posts");
+
+// Published blog posts become calendar entries automatically at build time.
+const postItems: CalendarPostItem[] = posts.flatMap((post) => {
+  const date = post.data.date;
+  if (!(date instanceof Date)) return [];
+  const timestamp = date.getTime();
+  return [
+    {
+      kind: "post" as const,
+      id: `post-${post.id}`,
+      date: dateKeyInTimeZone(timestamp),
+      time: timeInTimeZone(timestamp),
+      title: post.data.title,
+      url: `/blog/${post.id}/`,
+      category: post.data.categories?.[0] ?? "",
+    },
+  ];
+});
+
+// Public Google Calendar .ics events snapshotted by scripts/fetch-calendar.mjs
+// (empty array when `icsUrl` in src/config/calendar.json is blank).
+const snapshotEvents: CalendarEventItem[] = Array.isArray(
+  calendarSnapshot.events,
+)
+  ? (calendarSnapshot.events as CalendarEventItem[])
+  : [];
+
+const icsUrl =
+  typeof calendarConfig.icsUrl === "string" ? calendarConfig.icsUrl.trim() : "";
+const label = calendarConfig.label || "공개 일정";
+const todayKey = getSeoulTodayKey();
+---
+
+<Base
+  title="일정"
+  description="블로그 글 발행 기록과 공개 일정을 한눈에 볼 수 있어요."
+>
+  <section class="section pt-6 pb-16 md:pt-8">
+    <div class="container">
+      <div class="surface px-4 py-6 sm:px-6 sm:py-8 md:px-10 md:py-10">
+        <header class="mb-6 text-center md:mb-8">
+          <h1 class="h2 mb-2">일정</h1>
+          <p class="text-sm text-[#64748B] md:text-base">
+            블로그 글 발행 기록과 공개 일정을 한눈에 볼 수 있어요.
+          </p>
+        </header>
+
+        <Calendar
+          client:load
+          posts={postItems}
+          events={snapshotEvents}
+          icsUrl={icsUrl}
+          label={label}
+          todayKey={todayKey}
+        />
+      </div>
+    </div>
+  </section>
+</Base>
