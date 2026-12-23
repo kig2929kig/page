@@ -2,7 +2,7 @@
 
 일상, IT, 그리고 가끔 드는 생각들을 편하게 적어 두는 개인 블로그입니다.
 
-- 사이트: <https://ingutangu-log.pages.dev/>
+- 사이트: <https://kig2929kig.pages.dev/>
 - 운영: [잉구탱구 (@kig2929kig)](https://github.com/kig2929kig)
 - 문의: <kig2929kig@gmail.com>
 

@@ -2,7 +2,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://ingutangu-log.pages.dev/",
+    url: "https://kig2929kig.pages.dev/",
     title: "잉구탱구의 기록장",
     description:
       "일상, IT, 그리고 가끔 드는 생각들을 편하게 적어 두는 공간입니다.",
