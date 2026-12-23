@@ -3,11 +3,6 @@
   @apply flex max-w-[1000px] flex-wrap items-center justify-between;
 }
 
-.navbar-brand .logo-title {
-  @apply text-[1.05rem] font-extrabold tracking-tight text-dark transition hover:text-primary sm:text-[1.2rem];
-  letter-spacing: -0.02em;
-}
-
 .navbar-brand img {
   @apply h-9 w-9 shrink-0;
 }

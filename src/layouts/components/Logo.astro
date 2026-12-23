@@ -1,9 +1,15 @@
 ---
 import config from "@/config/config.json";
-const { logo, logo_text, title } = config.site;
+const { logo, logo_text, logo_headline, title } = config.site;
+const headline = logo_headline || "로그아웃";
+const tagline = logo_text || title;
 ---
 
-<a href="/" class="navbar-brand flex items-center gap-2.5" aria-label={title}>
+<a
+  href="/"
+  class="navbar-brand group flex items-center gap-2.5 sm:gap-3"
+  aria-label={`${headline} — ${tagline}`}
+>
   <img
     src={logo}
     alt=""
@@ -11,5 +17,14 @@ const { logo, logo_text, title } = config.site;
     height="36"
     class="h-9 w-9 rounded-full object-cover ring-2 ring-light"
   />
-  <span class="logo-title">{logo_text || title}</span>
+  <span class="flex min-w-0 flex-col">
+    <span
+      class="brand-headline text-lg leading-tight font-bold tracking-tight text-[#0F172A] transition-colors group-hover:text-primary sm:text-[21px]"
+      >{headline}</span
+    >
+    <span
+      class="brand-tagline text-[11px] leading-tight font-medium whitespace-nowrap text-[#64748B] sm:text-xs"
+      >{tagline}</span
+    >
+  </span>
 </a>
