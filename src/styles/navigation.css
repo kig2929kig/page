@@ -22,11 +22,11 @@
 /* compact pastel pills inside the mobile overlay menu */
 @media (max-width: 767px) {
   .nav-item {
-    @apply mx-0;
+    @apply mx-0 w-full min-w-0;
   }
 
   .nav-link {
-    @apply rounded-full bg-[#F8FAFC] px-4 py-2 text-sm font-medium text-[#334155] hover:bg-[#EBF3FA] hover:text-[#35669A];
+    @apply block w-full rounded-full bg-[#F8FAFC] px-4 py-2 text-center text-sm font-medium text-[#334155] hover:bg-[#EBF3FA] hover:text-[#35669A];
   }
 
   .nav-link.is-active {

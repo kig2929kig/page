@@ -1,6 +1,16 @@
 ---
 import resourcesConfig from "@/config/resources.json";
+import driveResources from "@/data/drive-resources.json";
 import Base from "@/layouts/Base.astro";
+
+interface DriveResource {
+  id: string;
+  name: string;
+  mimeType?: string;
+  size?: string;
+  modifiedTime?: string;
+  webViewLink?: string;
+}
 
 const folderId =
   typeof resourcesConfig.folderId === "string"
@@ -11,10 +21,133 @@ const folderUrl =
     ? resourcesConfig.folderUrl.trim()
     : `https://drive.google.com/drive/folders/${folderId}`;
 const label = resourcesConfig.label || "공개 자료실";
-
-const embedUrl = `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(folderId)}#list`;
 const description =
   "공개 구글 드라이브 폴더의 파일을 바로 확인하고 내려받을 수 있어요.";
+
+const files = (Array.isArray(driveResources) ? driveResources : []) as DriveResource[];
+
+// Pastel file-type badge styles keyed by extension group.
+const badgeStyles: Record<string, string> = {
+  pdf: "bg-[#FDE8E8] text-[#B42318]",
+  zip: "bg-[#FFF4E0] text-[#B45309]",
+  pka: "bg-[#EAF7EE] text-[#15803D]",
+  doc: "bg-[#E8F1FB] text-[#1D4ED8]",
+  sheet: "bg-[#E7F6F1] text-[#0F766E]",
+  slide: "bg-[#FDEEDA] text-[#C2410C]",
+  image: "bg-[#F3E8FF] text-[#7E22CE]",
+  text: "bg-[#EEF2F7] text-[#475569]",
+  etc: "bg-[#EEF2F7] text-[#475569]",
+};
+
+function getFileBadge(file: DriveResource) {
+  const ext = file.name.includes(".")
+    ? file.name.split(".").pop()!.toLowerCase()
+    : "";
+  const mime = (file.mimeType || "").toLowerCase();
+
+  switch (ext) {
+    case "pdf":
+      return { label: "PDF", style: badgeStyles.pdf };
+    case "zip":
+    case "7z":
+    case "rar":
+    case "tar":
+    case "gz":
+      return { label: ext.toUpperCase(), style: badgeStyles.zip };
+    case "pka":
+      return { label: "PKA", style: badgeStyles.pka };
+    case "doc":
+    case "docx":
+    case "hwp":
+    case "hwpx":
+    case "odt":
+    case "rtf":
+      return { label: ext.toUpperCase(), style: badgeStyles.doc };
+    case "xls":
+    case "xlsx":
+    case "csv":
+    case "ods":
+      return { label: ext.toUpperCase(), style: badgeStyles.sheet };
+    case "ppt":
+    case "pptx":
+    case "odp":
+      return { label: ext.toUpperCase(), style: badgeStyles.slide };
+    case "png":
+    case "jpg":
+    case "jpeg":
+    case "gif":
+    case "webp":
+    case "svg":
+    case "bmp":
+      return { label: ext.toUpperCase(), style: badgeStyles.image };
+    case "txt":
+    case "md":
+    case "json":
+    case "xml":
+    case "html":
+    case "css":
+    case "js":
+    case "py":
+    case "sql":
+      return { label: ext.toUpperCase(), style: badgeStyles.text };
+  }
+
+  if (mime === "application/pdf") return { label: "PDF", style: badgeStyles.pdf };
+  if (mime.startsWith("image/")) return { label: "IMG", style: badgeStyles.image };
+  if (mime.startsWith("text/")) return { label: "TXT", style: badgeStyles.text };
+  if (mime.includes("zip") || mime.includes("compressed")) {
+    return { label: "ZIP", style: badgeStyles.zip };
+  }
+  if (mime.includes("spreadsheet") || mime.includes("excel")) {
+    return { label: "XLS", style: badgeStyles.sheet };
+  }
+  if (mime.includes("presentation") || mime.includes("powerpoint")) {
+    return { label: "PPT", style: badgeStyles.slide };
+  }
+  if (mime.includes("document") || mime.includes("word")) {
+    return { label: "DOC", style: badgeStyles.doc };
+  }
+  return { label: "FILE", style: badgeStyles.etc };
+}
+
+function formatSize(raw?: string) {
+  const bytes = Number(raw);
+  if (!Number.isFinite(bytes) || bytes < 0) return "";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) {
+    const kb = bytes / 1024;
+    return `${kb >= 100 ? Math.round(kb) : kb.toFixed(1).replace(/\.0$/, "")} KB`;
+  }
+  if (bytes < 1024 * 1024 * 1024) {
+    return `${(bytes / 1024 / 1024).toFixed(1).replace(/\.0$/, "")} MB`;
+  }
+  return `${(bytes / 1024 / 1024 / 1024).toFixed(1).replace(/\.0$/, "")} GB`;
+}
+
+function formatDate(iso?: string) {
+  if (!iso) return "";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  const ymd = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Seoul",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+  return ymd.replaceAll("-", ".");
+}
+
+const items = files.map((file) => {
+  const badge = getFileBadge(file);
+  const viewUrl =
+    file.webViewLink ||
+    `https://drive.google.com/file/d/${encodeURIComponent(file.id)}/view`;
+  const downloadUrl = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(file.id)}`;
+  const meta = [formatSize(file.size), formatDate(file.modifiedTime)].filter(
+    Boolean,
+  );
+  return { ...file, badge, viewUrl, downloadUrl, meta };
+});
 ---
 
 <Base title="자료실" description={description}>
@@ -60,18 +193,103 @@ const description =
           </a>
         </div>
 
-        <div class="overflow-hidden rounded-xl border border-[#EEF2F7] bg-white">
-          <iframe
-            src={embedUrl}
-            title={`${label} 구글 드라이브 폴더`}
-            class="block h-[520px] min-h-[380px] w-full border-0 bg-white"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
+        {
+          items.length === 0 ? (
+            <div class="rounded-2xl border border-dashed border-[#D6E3F0] bg-[#F8FAFC] px-6 py-14 text-center">
+              <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EBF3FA] text-[#35669A]">
+                <svg
+                  class="h-7 w-7"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg>
+              </span>
+              <p class="mt-4 text-[15px] font-semibold text-[#1E2A44] sm:text-base">
+                아직 올라온 공개 자료가 없어요
+              </p>
+              <p class="mt-1.5 text-[12px] leading-relaxed text-[#64748B] sm:text-[13px]">
+                공개 폴더에 파일을 올린 뒤 동기화하면 여기에 바로 표시됩니다.
+              </p>
+              <a
+                href={folderUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 inline-flex items-center gap-1 rounded-full border border-[#DCE7F3] bg-white px-4 py-2 text-[12px] font-semibold text-[#35669A] transition hover:bg-[#EBF3FA] sm:text-[13px]"
+              >
+                드라이브에서 열기 <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          ) : (
+            <ul class="grid list-none gap-3 p-0 sm:grid-cols-2">
+              {items.map((item) => (
+                <li class="flex flex-col rounded-2xl border border-[#E8EEF5] bg-[#F8FAFC] p-4 transition hover:border-[#D6E3F0] hover:bg-white hover:shadow-[0_2px_10px_rgba(15,23,42,0.05)]">
+                  <div class="flex items-start gap-3">
+                    <span
+                      class:list={[
+                        "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-[11px] font-bold tracking-tight",
+                        item.badge.style,
+                      ]}
+                    >
+                      {item.badge.label}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[14px] leading-snug font-semibold break-all text-[#1E2A44]">
+                        {item.name}
+                      </p>
+                      {item.meta.length > 0 && (
+                        <p class="mt-1 text-[12px] text-[#64748B]">
+                          {item.meta.join(" · ")}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div class="mt-4 flex items-center gap-2">
+                    <a
+                      href={item.viewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#DCE7F3] bg-white px-3 py-2 text-[12px] font-semibold text-[#35669A] transition hover:bg-[#EBF3FA] sm:text-[13px]"
+                    >
+                      열기 <span aria-hidden="true">↗</span>
+                    </a>
+                    <a
+                      href={item.downloadUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#4A7FB5] px-3 py-2 text-[12px] font-semibold text-white transition hover:bg-[#35669A] sm:text-[13px]"
+                    >
+                      <svg
+                        class="h-3.5 w-3.5 shrink-0"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 3v12" />
+                        <path d="m7 11 5 5 5-5" />
+                        <path d="M5 21h14" />
+                      </svg>
+                      다운로드
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )
+        }
 
         <p class="mt-3 text-center text-[12px] leading-relaxed text-[#94A3B8] sm:text-[13px]">
-          폴더가 비어 있으면 파일이 표시되지 않습니다. 공개 자료를 업로드하면 여기에 자동으로 나타나요.
+          공개 폴더에 파일을 올린 뒤 동기화하면 여기에 표시됩니다.
         </p>
       </div>
     </div>
