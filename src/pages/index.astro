@@ -17,39 +17,39 @@ const tags = await getTaxonomyWithCounts("posts", "tags");
 ---
 
 <Base>
-  <section class="section pt-4 pb-14 md:pt-8">
+  <section class="section pt-3 pb-14 md:pt-8">
     <div class="container">
-      <div class="grid items-start gap-6 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
+      <div class="grid items-start gap-5 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
         <!-- 소개 레일: 모바일에서는 얇은 카드, 데스크톱에서는 고정 사이드 -->
         <aside
-          class="rounded-3xl bg-white p-5 ring-1 ring-[#E3E9F2] shadow-[0_8px_30px_rgba(53,102,154,0.07)] lg:sticky lg:top-24"
+          class="rounded-3xl bg-white p-4 ring-1 sm:p-5 ring-[#E3E9F2] shadow-[0_8px_30px_rgba(53,102,154,0.07)] lg:sticky lg:top-24"
           aria-label="블로그 소개"
         >
           <p class="text-xs font-bold tracking-[0.14em] text-[#35669A] uppercase">
             About
           </p>
-          <p class="mt-2 text-lg leading-snug font-bold break-keep text-[#0F172A]">
+          <p class="mt-1.5 text-base leading-snug font-bold break-keep text-[#0F172A]">
             잉구탱구
           </p>
-          <p class="mt-1.5 text-sm leading-relaxed break-keep text-[#334155]">
+          <p class="mt-1 text-[13px] leading-relaxed break-keep text-[#334155] sm:text-sm">
             일상, IT, 그리고 가끔 드는 생각들을 편하게 적어 두는 공간입니다.
           </p>
-          <div class="mt-4 grid grid-cols-2 gap-2">
+          <div class="mt-3 grid grid-cols-2 gap-2">
             <a
               href="/about/"
-              class="inline-flex h-10 items-center justify-center rounded-full text-sm font-semibold text-[#35669A] ring-1 ring-[#C7DCEF] transition hover:bg-[#EBF3FA]"
+              class="inline-flex h-9 items-center justify-center rounded-full text-sm font-semibold text-[#35669A] ring-1 ring-[#C7DCEF] transition hover:bg-[#EBF3FA]"
               >소개</a
             >
             <a
               href="/rss.xml"
-              class="inline-flex h-10 items-center justify-center rounded-full text-sm font-semibold text-[#35669A] ring-1 ring-[#C7DCEF] transition hover:bg-[#EBF3FA]"
+              class="inline-flex h-9 items-center justify-center rounded-full text-sm font-semibold text-[#35669A] ring-1 ring-[#C7DCEF] transition hover:bg-[#EBF3FA]"
               >RSS 구독</a
             >
           </div>
 
           {
             categories.length > 0 && (
-              <div class="mt-6 border-t border-[#EEF2F7] pt-4">
+              <div class="mt-6 hidden border-t border-[#EEF2F7] pt-4 lg:block">
                 <h2 class="text-sm font-bold text-[#0F172A]">카테고리</h2>
                 <ul class="mt-2.5 space-y-1">
                   {categories.map((category) => (
@@ -72,7 +72,7 @@ const tags = await getTaxonomyWithCounts("posts", "tags");
 
           {
             tags.length > 0 && (
-              <div class="mt-5 border-t border-[#EEF2F7] pt-4">
+              <div class="mt-5 hidden border-t border-[#EEF2F7] pt-4 lg:block">
                 <h2 class="text-sm font-bold text-[#0F172A]">태그</h2>
                 <ul class="mt-2.5 flex flex-wrap gap-1.5">
                   {tags.map((tag) => (
@@ -93,7 +93,7 @@ const tags = await getTaxonomyWithCounts("posts", "tags");
 
         <!-- 글 피드 -->
         <div class="min-w-0">
-          <div class="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
+          <div class="mb-4 flex flex-wrap sm:mb-5 items-end justify-between gap-x-4 gap-y-1">
             <div>
               <p class="text-xs font-bold tracking-[0.14em] text-[#35669A] uppercase">
                 Latest

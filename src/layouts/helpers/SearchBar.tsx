@@ -90,7 +90,7 @@ export default function SearchBar({ searchList }: Props) {
         </label>
         <input
           id="blog-search"
-          className="form-input h-11 w-full flex-1 text-left text-[#1E293B] placeholder:text-[#64748B]"
+          className="form-input h-11 w-full flex-1 text-left text-[#1E293B] placeholder:text-[#475569]"
           placeholder="제목, 카테고리, 태그로 검색해 보세요"
           type="search"
           name="search"
@@ -128,7 +128,7 @@ export default function SearchBar({ searchList }: Props) {
         <div className="my-6 text-[15px] text-[#334155]" aria-live="polite">
           ‘{inputVal}’ 검색 결과 {searchResults?.length ?? 0}건
           {(searchResults?.length ?? 0) === 0 && (
-            <span className="mt-1 block text-sm text-[#475569]">
+            <span className="mt-1 block text-sm text-[#334155]">
               다른 단어로 검색하거나 아래 최근 글을 확인해 보세요.
             </span>
           )}
@@ -147,7 +147,7 @@ export default function SearchBar({ searchList }: Props) {
                 >
                   {item.data.title}
                 </a>
-                <span className="ml-2 text-[13px] text-[#475569]">
+                <span className="ml-2 text-[13px] text-[#334155]">
                   {dateFormat(item.data.date)}
                 </span>
               </li>
@@ -174,7 +174,7 @@ export default function SearchBar({ searchList }: Props) {
               </a>
             )}
 
-            <ul className="mt-4 mb-2 flex flex-wrap items-center text-sm text-[#475569]">
+            <ul className="mt-4 mb-2 flex flex-wrap items-center text-sm text-[#334155]">
               <li className="mr-5 flex items-center flex-wrap font-medium">
                 <BiCalendarEdit className="mr-1 h-5 w-5 text-gray-600" />
                 <>{dateFormat(item.data.date)}</>

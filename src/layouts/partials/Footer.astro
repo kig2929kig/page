@@ -11,18 +11,19 @@ const isActive = (url: string) =>
 ---
 
 <footer class="border-t border-[#E8EEF5] bg-white">
-  <div class="container py-7 md:py-8">
-    <div class="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-      <div class="max-w-[420px]">
+  <div class="container py-6">
+    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div>
         <p class="text-base font-bold tracking-tight text-[#0F172A]">
           {config.site.title}
         </p>
-        <p class="mt-1.5 text-sm leading-relaxed break-keep text-[#475569]">
-          일상, IT, 그리고 가끔 드는 생각들을 편하게 적어 두는 공간입니다.
-        </p>
+        <p
+          set:html={markdownify(config.params.copyright)}
+          class="mt-1 text-sm text-[#334155]"
+        />
       </div>
       <nav aria-label="푸터 메뉴">
-        <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#475569]">
+        <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#334155]">
           {
             menu.footer.map((item) => (
               <li>
@@ -42,21 +43,30 @@ const isActive = (url: string) =>
           }
         </ul>
       </nav>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2">
         <a
           href="/rss.xml"
-          class="inline-flex h-10 items-center rounded-full border border-[#DCE7F3] bg-white px-4 text-sm font-semibold text-[#35669A] transition hover:bg-[#EBF3FA]"
-          >RSS 구독</a
+          aria-label="RSS 구독"
+          title="RSS 구독"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE7F3] bg-white text-[#334155] transition hover:border-[#B9D2EA] hover:bg-[#EBF3FA] hover:text-primary"
         >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 11a9 9 0 0 1 9 9" />
+            <path d="M4 4a16 16 0 0 1 16 16" />
+            <circle cx="5" cy="19" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
         <Social source={social.main} className="footer-social" />
       </div>
-    </div>
-    <div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#EEF2F7] pt-4">
-      <p
-        set:html={markdownify(config.params.copyright)}
-        class="text-sm text-[#475569]"
-      />
-      <p class="text-[13px] text-[#475569]">퇴근하고 싶어 오늘도 버티는 중</p>
     </div>
   </div>
 </footer>

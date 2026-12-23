@@ -4,6 +4,8 @@ html {
 
 body {
   @apply bg-body font-primary font-normal leading-relaxed text-text;
+  word-break: keep-all;
+  overflow-wrap: break-word;
   background-image:
     radial-gradient(720px 360px at 12% -80px, rgba(199, 220, 239, 0.55), transparent 70%),
     radial-gradient(640px 320px at 92% -60px, rgba(255, 232, 204, 0.5), transparent 70%);
@@ -17,6 +19,8 @@ h4,
 h5,
 h6 {
   @apply font-primary font-bold leading-tight text-dark;
+  word-break: keep-all;
+  text-wrap: balance;
 }
 
 h1,

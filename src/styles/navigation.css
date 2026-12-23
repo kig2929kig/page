@@ -20,7 +20,7 @@
 }
 
 .nav-link-secondary {
-  @apply font-medium text-[#475569];
+  @apply font-medium text-[#334155];
 }
 
 /* desktop active route: pastel blue text with a sleek 2px rounded indicator */

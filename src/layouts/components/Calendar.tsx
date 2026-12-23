@@ -266,7 +266,7 @@ export default function Calendar({
   };
 
   const navButtonClass =
-    "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#475569] ring-1 ring-[#E3E9F2] transition hover:bg-[#EBF3FA] hover:text-primary hover:ring-[#C7DCEF]";
+    "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#334155] ring-1 ring-[#E3E9F2] transition hover:bg-[#EBF3FA] hover:text-primary hover:ring-[#C7DCEF]";
   const todayButtonClass =
     "inline-flex h-10 shrink-0 items-center rounded-full bg-[#EBF3FA] px-4 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white";
   const monthTitleClass =

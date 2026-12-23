@@ -59,7 +59,7 @@ const { className, posts, fluid } = Astro.props;
                     <li>
                       <a
                         href={`/categories/${slugify(category)}/`}
-                        class="inline-block rounded-full bg-[#EBF3FA] px-3 py-1 text-xs font-bold text-[#35669A] transition hover:bg-[#DCEBF8]"
+                        class="inline-block rounded-full bg-[#DCEBF8] px-3 py-1 text-xs font-bold text-[#1E4E79] ring-1 ring-[#B9D2EA] transition hover:bg-[#C7DCEF]"
                       >
                         {humanize(category)}
                       </a>
@@ -87,7 +87,7 @@ const { className, posts, fluid } = Astro.props;
                   ? post.data.description
                   : plainify(post.body ?? "")}
               </p>
-              <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-medium text-[#334155]">
+              <div class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-medium whitespace-nowrap text-[#334155]">
                 {postAuthors.map((author) => (
                   <a
                     href="/about/"
@@ -99,13 +99,13 @@ const { className, posts, fluid } = Astro.props;
                 <span aria-hidden="true">·</span>
                 <time>{dateFormat(post.data.date!)}</time>
               </div>
-              {post.data.tags && post.data.tags.length > 0 && (
+              {post.data.tags && post.data.tags.filter((tag: string) => !post.data.categories.includes(tag)).length > 0 && (
                 <ul class="mt-4 flex flex-wrap items-center gap-2 text-sm">
-                  {post.data.tags.map((tag: string) => (
+                  {post.data.tags.filter((tag: string) => !post.data.categories.includes(tag)).map((tag: string) => (
                     <li>
                       <a
                         href={`/tags/${slugify(tag)}/`}
-                        class="inline-block rounded-md bg-[#F3F7FC] px-2.5 py-1 text-[13px] font-medium text-[#334155] transition hover:bg-[#EBF3FA] hover:text-[#35669A]"
+                        class="inline-block rounded-md bg-[#EEF4FA] px-2.5 py-1 text-[13px] font-semibold text-[#1E293B] ring-1 ring-[#D6E3F0] transition hover:bg-[#DCEBF8] hover:text-[#1E4E79]"
                       >
                         #{humanize(tag)}
                       </a>

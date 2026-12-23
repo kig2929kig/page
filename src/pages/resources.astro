@@ -35,8 +35,8 @@ const badgeStyles: Record<string, string> = {
   sheet: "bg-[#E7F6F1] text-[#0F766E]",
   slide: "bg-[#FDEEDA] text-[#C2410C]",
   image: "bg-[#F3E8FF] text-[#7E22CE]",
-  text: "bg-[#EEF2F7] text-[#475569]",
-  etc: "bg-[#EEF2F7] text-[#475569]",
+  text: "bg-[#EEF2F7] text-[#334155]",
+  etc: "bg-[#EEF2F7] text-[#334155]",
 };
 
 function getFileBadge(file: DriveResource) {
@@ -155,7 +155,7 @@ const items = files.map((file) => {
       <div class="surface border border-[#EEF2F7] px-3 py-5 sm:px-6 sm:py-8 md:rounded-2xl md:border-0 md:px-8 md:py-10">
         <header class="mb-4 sm:mb-6 md:mb-8">
           <h1 class="page-heading">자료실</h1>
-          <p class="-mt-4 text-[15px] leading-relaxed text-[#475569]">
+          <p class="-mt-4 text-[15px] leading-relaxed text-[#334155]">
             {description}
           </p>
         </header>
@@ -201,24 +201,9 @@ const items = files.map((file) => {
               <p class="mt-4 text-[15px] font-semibold text-[#1E2A44] sm:text-base">
                 아직 올라온 공개 자료가 없어요
               </p>
-              <p class="mx-auto mt-1.5 max-w-[520px] text-[13px] leading-relaxed break-keep text-[#475569] sm:text-sm">
+              <p class="mx-auto mt-1.5 max-w-[520px] text-[13px] leading-relaxed break-keep text-[#334155] sm:text-sm">
                 수업·실습 자료와 쓸 만한 파일을 이곳에 모아 둘 예정입니다.
-                공개 폴더에 파일을 올린 뒤 동기화하면 여기에 바로 표시됩니다.
               </p>
-              <ul class="mx-auto mt-6 grid max-w-[640px] gap-3 text-left sm:grid-cols-3">
-                <li class="rounded-2xl bg-white px-4 py-4 ring-1 ring-[#E8EEF5]">
-                  <p class="text-sm font-bold text-[#0F172A]">수업 자료</p>
-                  <p class="mt-1 text-[13px] leading-relaxed break-keep text-[#475569]">수업에서 쓰는 문서와 안내 자료</p>
-                </li>
-                <li class="rounded-2xl bg-white px-4 py-4 ring-1 ring-[#E8EEF5]">
-                  <p class="text-sm font-bold text-[#0F172A]">실습 파일</p>
-                  <p class="mt-1 text-[13px] leading-relaxed break-keep text-[#475569]">따라 해 볼 수 있는 예제와 실습 파일</p>
-                </li>
-                <li class="rounded-2xl bg-white px-4 py-4 ring-1 ring-[#E8EEF5]">
-                  <p class="text-sm font-bold text-[#0F172A]">도구·양식</p>
-                  <p class="mt-1 text-[13px] leading-relaxed break-keep text-[#475569]">자주 쓰는 도구와 문서 양식</p>
-                </li>
-              </ul>
               <a href="/" class="mt-6 inline-flex h-10 items-center rounded-full bg-[#35669A] px-5 text-sm font-semibold text-white transition hover:bg-[#2B5784]">최근 글 먼저 읽기</a>
             </div>
           ) : (
@@ -239,7 +224,7 @@ const items = files.map((file) => {
                         {item.name}
                       </p>
                       {item.meta.length > 0 && (
-                        <p class="mt-1 text-[12px] text-[#475569]">
+                        <p class="mt-1 text-[12px] text-[#334155]">
                           {item.meta.join(" · ")}
                         </p>
                       )}
@@ -251,7 +236,7 @@ const items = files.map((file) => {
                       href={item.viewUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex flex-1 items-center justify-center gap-1 rounded-full border border-[#DCE7F3] bg-white px-3 py-2 text-[12px] font-semibold text-[#35669A] transition hover:bg-[#EBF3FA] sm:text-[13px]"
+                      class="inline-flex items-center justify-center gap-1 rounded-full border border-[#DCE7F3] bg-white px-3 py-2 text-[12px] font-semibold text-[#35669A] transition hover:bg-[#EBF3FA] sm:text-[13px]"
                     >
                       열기 <span aria-hidden="true">↗</span>
                     </a>
@@ -259,7 +244,7 @@ const items = files.map((file) => {
                       href={item.downloadUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#4A7FB5] px-3 py-2 text-[12px] font-semibold text-white transition hover:bg-[#35669A] sm:text-[13px]"
+                      class="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#4A7FB5] px-4 py-2 text-[12px] font-semibold text-white transition hover:bg-[#35669A] sm:text-[13px]"
                     >
                       <svg
                         class="h-3.5 w-3.5 shrink-0"
@@ -283,28 +268,6 @@ const items = files.map((file) => {
             </ul>
           )
         }
-
-        <div class="mt-6 rounded-2xl bg-[#F8FAFC] px-5 py-5 ring-1 ring-[#E8EEF5]">
-          <h2 class="text-base font-bold text-[#0F172A]">앞으로 올라올 자료</h2>
-          <p class="mt-1.5 text-sm leading-relaxed break-keep text-[#475569]">
-            수업·실습 자료와 쓸 만한 파일을 이곳에 모아 둘 예정입니다.
-            공개 폴더에 파일을 올린 뒤 동기화하면 여기에 바로 표시됩니다.
-          </p>
-          <ul class="mt-4 grid gap-3 sm:grid-cols-3">
-            <li class="rounded-2xl bg-white px-4 py-4 ring-1 ring-[#E8EEF5]">
-              <p class="text-sm font-bold text-[#0F172A]">수업 자료</p>
-              <p class="mt-1 text-[13px] leading-relaxed break-keep text-[#475569]">수업에서 쓰는 문서와 안내 자료</p>
-            </li>
-            <li class="rounded-2xl bg-white px-4 py-4 ring-1 ring-[#E8EEF5]">
-              <p class="text-sm font-bold text-[#0F172A]">실습 파일</p>
-              <p class="mt-1 text-[13px] leading-relaxed break-keep text-[#475569]">따라 해 볼 수 있는 예제와 실습 파일</p>
-            </li>
-            <li class="rounded-2xl bg-white px-4 py-4 ring-1 ring-[#E8EEF5]">
-              <p class="text-sm font-bold text-[#0F172A]">도구·양식</p>
-              <p class="mt-1 text-[13px] leading-relaxed break-keep text-[#475569]">자주 쓰는 도구와 문서 양식</p>
-            </li>
-          </ul>
-        </div>
       </div>
     </div>
   </section>

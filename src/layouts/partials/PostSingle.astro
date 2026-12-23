@@ -36,10 +36,10 @@ const imageDims = image ? imageDimensions(image, 1344) : null;
         <div class="mx-auto w-full max-w-[720px]">
         <h1
           set:html={markdownify(title)}
-          class="text-[30px] leading-[1.3] font-bold tracking-tight text-[#0F172A] sm:text-[38px]"
+          class="text-[28px] leading-[1.35] font-bold tracking-tight break-keep text-balance text-[#0F172A] sm:text-[38px]"
         />
-        <ul class="-ml-3 mt-4 flex flex-wrap items-center text-text">
-          <li class="mx-3">
+        <ul class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm whitespace-nowrap text-[#334155]">
+          <li>
             {
               allAuthors
                 .filter((author) =>
@@ -52,26 +52,18 @@ const imageDims = image ? imageDimensions(image, 1344) : null;
                     href="/about/"
                     class="flex items-center hover:text-primary font-medium"
                   >
-                    {author.data.image && (
-                      <Image
-                        src={author.data.image}
-                        alt={author.data.title}
-                        height={50}
-                        width={50}
-                        class="mr-2 h-6 w-6 rounded-full"
-                      />
-                    )}
+                    
                     <span>{author.data.title}</span>
                   </a>
                 ))
             }
           </li>
-          <li class="mx-3 flex items-center flex-wrap font-medium">
-            <BiCalendarEdit className="mr-1 h-5 w-5 text-gray-600" />
+          <li class="flex items-center font-medium">
+            <BiCalendarEdit className="mr-1 h-5 w-5 text-[#334155]" />
             {dateFormat(date)}
           </li>
-          <li class="mx-3 flex items-center flex-wrap">
-            <BiCategoryAlt className="mr-1 h-[18px] w-[18px] text-gray-600" />
+          <li class="flex items-center">
+            <BiCategoryAlt className="mr-1 h-[18px] w-[18px] text-[#334155]" />
 
             <ul>
               {
@@ -112,11 +104,11 @@ const imageDims = image ? imageDimensions(image, 1344) : null;
           <div class="flex flex-wrap items-center justify-between">
             <ul class="mr-4 mb-4 space-x-3">
               {
-                tags.map((tag: string) => (
+                tags.filter((tag: string) => !categories.includes(tag)).map((tag: string) => (
                   <li class="inline-block">
                     <a
                       href={`/tags/${slugify(tag)}/`}
-                      class="block rounded-lg bg-light px-4 py-2 font-semibold text-dark text-sm hover:text-primary transition duration-300"
+                      class="block rounded-lg bg-[#EEF4FA] px-3.5 py-1.5 text-sm font-semibold text-[#1E293B] ring-1 ring-[#D6E3F0] transition duration-300 hover:bg-[#DCEBF8] hover:text-[#1E4E79]"
                     >
                       #{humanize(tag)}
                     </a>
@@ -142,18 +134,10 @@ const imageDims = image ? imageDimensions(image, 1344) : null;
             )
             .map((author) => (
               <aside class="mt-10 flex items-center gap-4 rounded-2xl bg-[#F8FAFC] px-5 py-4 ring-1 ring-[#E8EEF5]">
-                {author.data.image && (
-                  <Image
-                    src={author.data.image}
-                    alt={author.data.title}
-                    width={112}
-                    height={112}
-                    class="h-14 w-14 shrink-0 rounded-full object-cover"
-                  />
-                )}
+                
                 <div class="min-w-0">
                   <p class="font-bold text-[#0F172A]">{author.data.title}</p>
-                  <p class="mt-0.5 text-sm leading-relaxed text-[#475569]">
+                  <p class="mt-0.5 text-sm leading-relaxed text-[#334155]">
                     {author.data.description}
                   </p>
                   <a
@@ -178,7 +162,7 @@ const imageDims = image ? imageDimensions(image, 1344) : null;
                   href={`/blog/${prevPost.id}/`}
                   class="group block rounded-xl border border-[#E8EEF5] bg-[#F8FAFC] px-4 py-3.5 transition hover:border-[#C7DCEF] hover:bg-white"
                 >
-                  <span class="block text-xs font-semibold text-[#475569]">
+                  <span class="block text-xs font-semibold text-[#334155]">
                     ← 이전 글
                   </span>
                   <span class="mt-1 block text-sm leading-snug font-semibold text-[#1E2A44] transition group-hover:text-primary">
@@ -191,7 +175,7 @@ const imageDims = image ? imageDimensions(image, 1344) : null;
                   href={`/blog/${nextPost.id}/`}
                   class="group block rounded-xl border border-[#E8EEF5] bg-[#F8FAFC] px-4 py-3.5 transition hover:border-[#C7DCEF] hover:bg-white sm:col-start-2 sm:text-right"
                 >
-                  <span class="block text-xs font-semibold text-[#475569]">
+                  <span class="block text-xs font-semibold text-[#334155]">
                     다음 글 →
                   </span>
                   <span class="mt-1 block text-sm leading-snug font-semibold text-[#1E2A44] transition group-hover:text-primary">
