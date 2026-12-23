@@ -13,7 +13,7 @@ const recentPosts = sortByDate(await getSinglePage("posts")).slice(0, 5);
 ---
 
 <Base title="태그">
-  <section class="section pb-12">
+  <section class="section pb-8">
     <div class="container surface py-8 md:py-10">
       <h1 class="page-heading">태그</h1>
       <p class="-mt-4 mb-8 max-w-[560px] text-[15px] leading-relaxed text-[#475569]">
@@ -39,23 +39,33 @@ const recentPosts = sortByDate(await getSinglePage("posts")).slice(0, 5);
       </ul>
       <div class="mt-10 border-t border-[#E8EEF5] pt-7">
         <h2 class="mb-4 text-lg font-bold text-[#0F172A]">최근 글</h2>
-        <ul class="space-y-2.5">
+        <ul class="grid gap-3 sm:grid-cols-2">
           {
             recentPosts.map((post) => (
               <li>
                 <a
                   href={`/blog/${post.id}/`}
-                  class="text-[15px] font-medium text-[#334155] transition hover:text-primary"
+                  class="block h-full rounded-2xl bg-[#F8FAFC] px-5 py-4 ring-1 ring-[#E8EEF5] transition hover:bg-[#EBF3FA]"
                 >
-                  {post.data.title}
+                  <span class="block text-[15px] font-semibold break-keep text-[#0F172A]">
+                    {post.data.title}
+                  </span>
+                  {post.data.description && (
+                    <span class="mt-1 line-clamp-2 block text-sm leading-relaxed break-keep text-[#475569]">
+                      {post.data.description}
+                    </span>
+                  )}
+                  <span class="mt-2 block text-[13px] text-[#64748B]">
+                    {dateFormat(post.data.date!)}
+                  </span>
                 </a>
-                <span class="ml-2 text-[13px] text-[#475569]">
-                  {dateFormat(post.data.date!)}
-                </span>
               </li>
             ))
           }
         </ul>
+        <p class="mt-6 rounded-2xl bg-[#F8FAFC] px-5 py-4 text-sm leading-relaxed break-keep text-[#475569] ring-1 ring-[#E8EEF5]">
+          태그는 글마다 붙는 꼬리표입니다. 같은 태그를 누르면 관련 글을 한 번에 모아 볼 수 있어요.
+        </p>
       </div>
     </div>
   </section>

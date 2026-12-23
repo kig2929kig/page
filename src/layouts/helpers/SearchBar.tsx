@@ -90,7 +90,7 @@ export default function SearchBar({ searchList }: Props) {
         </label>
         <input
           id="blog-search"
-          className="form-input w-full flex-1 text-left text-[#1E293B] placeholder:text-[#64748B]"
+          className="form-input h-11 w-full flex-1 text-left text-[#1E293B] placeholder:text-[#64748B]"
           placeholder="제목, 카테고리, 태그로 검색해 보세요"
           type="search"
           name="search"
@@ -102,7 +102,7 @@ export default function SearchBar({ searchList }: Props) {
         />
         <button
           type="submit"
-          className="shrink-0 rounded-lg bg-[#35669A] px-6 py-3 font-semibold text-white transition hover:bg-[#2B5784]"
+          className="h-11 shrink-0 rounded-lg bg-[#35669A] px-5 text-sm font-semibold text-white transition hover:bg-[#2B5784]"
         >
           검색
         </button>

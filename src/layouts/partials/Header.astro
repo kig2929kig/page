@@ -128,10 +128,16 @@ const isActive = (url: string) => {
     </ul>
     <div class="order-1 ml-auto flex md:order-2 md:ml-0">
       <a
-        class="mr-1 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-2 text-base font-semibold text-[#334155] transition hover:bg-[#EBF3FA] hover:text-primary md:mr-0"
+        class:list={[
+          "mr-1 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-2 text-base font-semibold transition hover:bg-[#EBF3FA] hover:text-primary md:mr-0",
+          currentPath === "/search"
+            ? "bg-[#EBF3FA] text-primary underline decoration-2 underline-offset-4"
+            : "text-[#334155]",
+        ]}
         href="/search/"
         title="검색"
         aria-label="검색"
+        aria-current={currentPath === "/search" ? "page" : undefined}
       >
         <IoSearch className="text-xl" />
         <span class="hidden text-sm min-[420px]:inline">검색</span>

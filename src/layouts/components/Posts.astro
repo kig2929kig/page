@@ -69,7 +69,7 @@ const { className, posts, fluid } = Astro.props;
               )}
               <h2
                 class:list={[
-                  "mb-2.5 font-bold tracking-tight text-[#0F172A]",
+                  "mb-2.5 font-bold tracking-tight break-keep text-balance text-[#0F172A]",
                   featured
                     ? "text-[24px] leading-snug sm:text-[28px]"
                     : "text-[20px] leading-snug",
@@ -82,7 +82,7 @@ const { className, posts, fluid } = Astro.props;
                   {post.data.title}
                 </a>
               </h2>
-              <p class="line-clamp-2 text-[15px] leading-relaxed text-[#334155]">
+              <p class="line-clamp-2 text-[15px] leading-relaxed break-keep text-[#334155]">
                 {post.data.description
                   ? post.data.description
                   : plainify(post.body ?? "")}
@@ -93,16 +93,7 @@ const { className, posts, fluid } = Astro.props;
                     href="/about/"
                     class="flex items-center font-medium hover:text-primary"
                   >
-                    {author.data.image && (
-                      <Image
-                        src={author.data.image}
-                        alt={author.data.title}
-                        height={50}
-                        width={50}
-                        class="mr-1.5 h-5 w-5 rounded-full object-cover"
-                      />
-                    )}
-                    <span>{author.data.title}</span>
+<span>{author.data.title}</span>
                   </a>
                 ))}
                 <span aria-hidden="true">·</span>

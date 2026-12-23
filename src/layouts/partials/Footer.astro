@@ -4,38 +4,59 @@ import config from "@/config/config.json";
 import menu from "@/config/menu.json";
 import social from "@/config/social.json";
 import { markdownify } from "@/lib/utils/textConverter";
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (url: string) =>
+  currentPath === (url.replace(/\/$/, "") || "/");
 ---
 
 <footer class="border-t border-[#E8EEF5] bg-white">
-  <div
-    class="container flex flex-wrap items-center justify-between gap-y-2 py-4 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-y-0 md:py-5"
-  >
-    {/* copyright */}
-    <p
-      set:html={markdownify(config.params.copyright)}
-      class="text-sm text-[#64748B] md:justify-self-start"
-    />
-    {/* footer menu */}
-    <ul
-      class="order-3 flex w-full items-center justify-center gap-x-6 text-sm text-[#475569] md:order-none md:w-auto"
-    >
-      {
-        menu.footer.map((item) => (
-          <li>
-            <a
-              href={item.url}
-              class="transition-colors duration-200 hover:text-primary"
-            >
-              {item.name}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    {/* social icons */}
-    <Social
-      source={social.main}
-      className="footer-social order-2 md:order-none md:justify-self-end"
-    />
+  <div class="container py-7 md:py-8">
+    <div class="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+      <div class="max-w-[420px]">
+        <p class="text-base font-bold tracking-tight text-[#0F172A]">
+          {config.site.title}
+        </p>
+        <p class="mt-1.5 text-sm leading-relaxed break-keep text-[#475569]">
+          일상, IT, 그리고 가끔 드는 생각들을 편하게 적어 두는 공간입니다.
+        </p>
+      </div>
+      <nav aria-label="푸터 메뉴">
+        <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#475569]">
+          {
+            menu.footer.map((item) => (
+              <li>
+                <a
+                  href={item.url}
+                  aria-current={isActive(item.url) ? "page" : undefined}
+                  class:list={[
+                    "inline-block py-1 transition-colors duration-200 hover:text-primary",
+                    isActive(item.url) &&
+                      "font-bold text-primary underline decoration-2 underline-offset-4",
+                  ]}
+                >
+                  {item.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a
+          href="/rss.xml"
+          class="inline-flex h-10 items-center rounded-full border border-[#DCE7F3] bg-white px-4 text-sm font-semibold text-[#35669A] transition hover:bg-[#EBF3FA]"
+          >RSS 구독</a
+        >
+        <Social source={social.main} className="footer-social" />
+      </div>
+    </div>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#EEF2F7] pt-4">
+      <p
+        set:html={markdownify(config.params.copyright)}
+        class="text-sm text-[#475569]"
+      />
+      <p class="text-[13px] text-[#64748B]">퇴근하고 싶어 오늘도 버티는 중</p>
+    </div>
   </div>
 </footer>
