@@ -17,6 +17,25 @@ export const getTaxonomy = async (collection: any, name: string) => {
   return taxonomy;
 };
 
+// get taxonomy with post counts (each post counted once per taxonomy)
+export const getTaxonomyWithCounts = async (collection: any, name: string) => {
+  const singlePages = await getSinglePage(collection);
+  const counts = new Map<string, number>();
+  for (const page of singlePages) {
+    const values: string[] = page.data[name] ?? [];
+    const uniqueSlugs = new Set(
+      values.map((value: string) => slugify(value)!).filter(Boolean),
+    );
+    for (const slug of uniqueSlugs) {
+      counts.set(slug, (counts.get(slug) ?? 0) + 1);
+    }
+  }
+  return [...counts.entries()].map(([taxonomyName, count]) => ({
+    name: taxonomyName,
+    count,
+  }));
+};
+
 // get all taxonomies from frontmatter
 export const getAllTaxonomy = async (collection: any, name: string) => {
   const singlePages = await getSinglePage(collection);

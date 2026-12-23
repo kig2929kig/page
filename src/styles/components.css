@@ -13,11 +13,19 @@
   @apply max-w-[1000px]! px-4! md:px-8! mx-auto;
 }
 
-/* page heading */
+/* page heading: one shared centered H1 style for utility pages */
 .page-heading {
-  @apply mb-20 text-center font-bold leading-10;
+  @apply mb-8 text-center font-bold text-dark;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   &:after {
     @apply mx-auto mt-4 block h-1 w-10 rounded-full bg-primary content-[''];
+  }
+}
+@media (min-width: 640px) {
+  .page-heading {
+    font-size: 1.875rem;
   }
 }
 
@@ -79,14 +87,48 @@
 
 /* content style */
 .content {
-  @apply prose max-w-none prose-headings:font-bold prose-h1:mb-4 prose-h1:text-h1-sm prose-h2:mb-4 prose-h2:mt-4 prose-h2:text-h2-sm prose-h3:mt-4 prose-h3:text-h3-sm prose-h4:mt-4 prose-h5:mb-4 prose-h6:mb-6 prose-blockquote:rounded-lg prose-blockquote:border-primary prose-blockquote:bg-light prose-blockquote:px-7 prose-blockquote:py-3 prose-blockquote:text-lg prose-blockquote:leading-8 prose-pre:px-6 prose-pre:py-5 md:prose-h1:text-h1 md:prose-h2:text-h2 md:prose-h3:text-h3;
+  @apply prose max-w-none prose-headings:font-bold prose-h1:mb-4 prose-h1:text-h1-sm prose-h4:mt-4 prose-h5:mb-4 prose-h6:mb-6 prose-blockquote:rounded-lg prose-blockquote:border-primary prose-blockquote:bg-light prose-blockquote:px-7 prose-blockquote:py-3 prose-blockquote:text-lg prose-blockquote:leading-8 prose-pre:px-6 prose-pre:py-5 md:prose-h1:text-h1;
   @apply prose-a:text-primary prose-a:transition prose-a:duration-200 prose-a:hover:text-dark;
   @apply prose-img:rounded-lg;
+  --tw-prose-body: #1e293b;
+  --tw-prose-headings: #0f172a;
   @apply prose-table:relative prose-table:overflow-hidden prose-table:rounded-lg prose-table:before:absolute prose-table:before:left-0 prose-table:before:top-0 prose-table:before:h-full prose-table:before:w-full prose-table:before:rounded-[inherit] prose-table:before:border prose-table:before:border-border prose-table:before:content-[""];
   @apply prose-thead:border-border prose-thead:bg-light;
   @apply prose-th:relative prose-th:z-10 prose-th:px-4 prose-th:py-[18px] prose-th:text-text-dark;
   @apply prose-tr:border-border;
   @apply prose-td:relative prose-td:z-10 prose-td:px-3 prose-td:py-[18px];
+}
+
+/* article typography hierarchy: crisp Korean reading at a 720px column */
+.content h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #0f172a;
+}
+
+.content h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #1e293b;
+}
+
+@media (min-width: 640px) {
+  .content p {
+    font-size: 16.5px;
+  }
 }
 
 /* tab */

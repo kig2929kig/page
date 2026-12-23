@@ -19,6 +19,29 @@
   @apply p-3 text-lg font-semibold text-dark transition hover:text-primary md:px-3 md:py-4 lg:px-4;
 }
 
+/* desktop active route: pastel blue text with a sleek 2px rounded indicator */
+@media (min-width: 768px) {
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link.is-active {
+    @apply text-[#35669A];
+  }
+
+  .nav-link.is-active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 7px;
+    width: 18px;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: #4a7fb5;
+    transform: translateX(-50%);
+  }
+}
+
 /* compact pastel pills inside the mobile overlay menu */
 @media (max-width: 767px) {
   .nav-item {
@@ -31,6 +54,10 @@
 
   .nav-link.is-active {
     @apply bg-[#EBF3FA] font-semibold text-[#35669A];
+  }
+
+  .nav-link.is-active::after {
+    content: none;
   }
 }
 

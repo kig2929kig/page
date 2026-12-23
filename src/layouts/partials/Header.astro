@@ -22,7 +22,13 @@ const normalizePath = (value: string) => {
   return trimmed === "" ? "/" : trimmed;
 };
 const currentPath = normalizePath(Astro.url.pathname);
-const isActive = (url: string) => normalizePath(url) === currentPath;
+const isActive = (url: string) => {
+  const target = normalizePath(url);
+  if (target === "/") {
+    return currentPath === "/" || currentPath.startsWith("/page/");
+  }
+  return currentPath === target || currentPath.startsWith(`${target}/`);
+};
 ---
 
 <header class="header relative border-b border-[#EEF2F7] bg-white py-4">

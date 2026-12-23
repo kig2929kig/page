@@ -17,7 +17,10 @@ const searchList = posts.map((item) => ({
 <Base title="검색">
   <section class="section pb-16">
     <div class="container surface py-8 md:py-10">
-      <h1 class="h2 page-heading">검색</h1>
+      <h1 class="page-heading">검색</h1>
+      <p class="mx-auto -mt-4 mb-8 max-w-[560px] text-center text-[13px] leading-snug text-[#64748B] md:text-base">
+        제목과 내용에서 원하는 글을 찾아보세요.
+      </p>
       <SearchBar client:load searchList={searchList} />
     </div>
   </section>

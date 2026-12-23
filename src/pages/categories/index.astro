@@ -1,27 +1,33 @@
 ---
 import Base from "@/layouts/Base.astro";
-import { getTaxonomy } from "@/lib/taxonomyParser.astro";
+import { getTaxonomyWithCounts } from "@/lib/taxonomyParser.astro";
 import { humanize } from "@/lib/utils/textConverter";
 
-const categories = await getTaxonomy("posts", "categories");
+const categories = await getTaxonomyWithCounts("posts", "categories");
 
 import { BiCategoryAlt } from "react-icons/bi";
 ---
 
 <Base title="카테고리">
   <section class="section pb-16">
-    <div class="container surface py-8 text-center md:py-10">
-      <h1 class="h2 page-heading">카테고리</h1>
-      <ul class="space-x-4">
+    <div class="container surface py-8 md:py-10">
+      <h1 class="page-heading">카테고리</h1>
+      <p class="mx-auto -mt-4 mb-8 max-w-[560px] text-center text-[13px] leading-snug text-[#64748B] md:text-base">
+        주제별로 글을 모아 볼 수 있어요.
+      </p>
+      <ul class="flex flex-wrap justify-center gap-2.5">
         {
           categories.map((category) => (
-            <li class="inline-block">
+            <li>
               <a
-                href={`/categories/${category}/`}
-                class="rounded-lg bg-light px-4 py-2 text-dark transition hover:bg-primary hover:text-white flex items-center group"
+                href={`/categories/${category.name}/`}
+                class="group flex items-center gap-2 rounded-lg bg-light px-4 py-2 text-dark transition hover:bg-primary hover:text-white"
               >
-                <BiCategoryAlt className="mr-1 text-primary group-hover:text-white transition h-6 w-6 scale-75" />
-                {humanize(category || "")}
+                <BiCategoryAlt className="mr-1 h-6 w-6 scale-75 text-primary transition group-hover:text-white" />
+                <span>{humanize(category.name || "")}</span>
+                <span class="inline-flex min-w-6 items-center justify-center rounded-full bg-white px-2 py-0.5 text-xs leading-4 font-semibold text-[#35669A] ring-1 ring-[#E3E9F2] transition group-hover:bg-white/20 group-hover:text-white group-hover:ring-white/30">
+                  {category.count}
+                </span>
               </a>
             </li>
           ))

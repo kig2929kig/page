@@ -12,6 +12,7 @@ const { title, meta_title, image, what_i_do } = entry.data;
 <Base title={title} meta_title={meta_title} image={image}>
   <section class="section pb-6 md:pb-8">
     <div class="container surface py-8 md:py-10">
+      <h1 set:html={markdownify(title)} class="page-heading" />
       <div class="row md:gx-4 items-center">
         <div class="sm:col-5 md:col-4">
           {
@@ -29,8 +30,6 @@ const { title, meta_title, image, what_i_do } = entry.data;
           }
         </div>
         <div class="sm:col-7 md:col-8">
-          <h1 set:html={markdownify(title)} class="h3 mb-6" />
-
           <div class="content">
             <Content />
           </div>
@@ -55,7 +54,7 @@ const { title, meta_title, image, what_i_do } = entry.data;
 
   <section class="section pt-0 pb-16">
     <div class="container surface py-8 md:py-10">
-      <h2 class="page-heading mb-20 h3">{what_i_do.title}</h2>
+      <h2 class="page-heading text-xl sm:text-2xl">{what_i_do.title}</h2>
       <div class="row justify-center gy-4 text-center">
         {
           what_i_do.items.map((item: any) => (

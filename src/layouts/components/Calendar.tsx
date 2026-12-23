@@ -509,7 +509,7 @@ export default function Calendar({
                   );
                 })}
                 {items.length > 2 && (
-                  <span className="px-1 text-[11px] font-medium leading-4 text-[#7C8BA1]">
+                  <span className="px-1 text-[11px] font-medium leading-4 text-[#64748B]">
                     +{items.length - 2}건
                   </span>
                 )}
@@ -538,7 +538,7 @@ export default function Calendar({
 
       {/* connection notice (read-only viewer) */}
       {!icsUrl && (
-        <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-[#8494A8] md:text-sm">
+        <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-[#64748B] md:text-sm">
           <span
             className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#C5D2E0]"
             aria-hidden="true"
