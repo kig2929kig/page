@@ -16,9 +16,16 @@ export interface NavigationLink {
 }
 
 const { main }: { main: NavigationLink[] } = menu;
+
+const normalizePath = (value: string) => {
+  const trimmed = value.replace(/\/+$/, "");
+  return trimmed === "" ? "/" : trimmed;
+};
+const currentPath = normalizePath(Astro.url.pathname);
+const isActive = (url: string) => normalizePath(url) === currentPath;
 ---
 
-<header class="header border-b border-[#EEF2F7] bg-white py-4">
+<header class="header relative border-b border-[#EEF2F7] bg-white py-4">
   <nav class="navbar container">
     <!-- logo -->
     <div class="order-0">
@@ -31,9 +38,18 @@ const { main }: { main: NavigationLink[] } = menu;
       for="nav-toggle"
       class="order-2 flex cursor-pointer items-center text-black md:order-1 md:hidden"
     >
-      <svg class="h-6 fill-current" viewBox="0 0 20 20">
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <title>메뉴 열기</title>
-        <path d="M0 3h20v2H0V3z m0 6h20v2H0V9z m0 6h20v2H0V0z"></path>
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
       </svg>
     </label>
     <label
@@ -41,18 +57,25 @@ const { main }: { main: NavigationLink[] } = menu;
       for="nav-toggle"
       class="order-2 hidden cursor-pointer items-center text-black md:order-1"
     >
-      <svg class="h-6 fill-current" viewBox="0 0 20 20">
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <title>메뉴 닫기</title>
-        <polygon
-          points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
-          transform="rotate(45 10 10)"></polygon>
+        <path d="M6 6l12 12M18 6L6 18"></path>
       </svg>
     </label>
     <!-- /navbar toggler -->
 
     <ul
       id="nav-menu"
-      class="navbar-nav order-3 hidden w-full md:order-1 md:flex md:w-auto"
+      class="navbar-nav order-3 hidden w-full max-md:absolute max-md:top-full max-md:right-0 max-md:left-0 max-md:z-50 max-md:flex-wrap max-md:items-center max-md:justify-center max-md:gap-2 max-md:border-b max-md:border-[#E8EEF5] max-md:bg-white max-md:px-4 max-md:py-3 max-md:shadow-md md:static md:order-1 md:flex md:w-auto md:border-0 md:bg-transparent md:p-0 md:shadow-none"
     >
       {
         main.map((menu) => (
@@ -77,7 +100,11 @@ const { main }: { main: NavigationLink[] } = menu;
               </li>
             ) : (
               <li class="nav-item">
-                <a href={menu.url} class="nav-link block">
+                <a
+                  href={menu.url}
+                  class:list={["nav-link block", { "is-active": isActive(menu.url) }]}
+                  aria-current={isActive(menu.url) ? "page" : undefined}
+                >
                   {menu.name}
                 </a>
               </li>

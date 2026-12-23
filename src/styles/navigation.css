@@ -1,6 +1,6 @@
 /* navbar items */
 .navbar {
-  @apply relative flex max-w-[1000px] flex-wrap items-center justify-between;
+  @apply flex max-w-[1000px] flex-wrap items-center justify-between;
 }
 
 .navbar-brand .logo-title {
@@ -22,6 +22,21 @@
 
 .nav-link {
   @apply p-3 text-lg font-semibold text-dark transition hover:text-primary md:px-3 md:py-4 lg:px-4;
+}
+
+/* compact pastel pills inside the mobile overlay menu */
+@media (max-width: 767px) {
+  .nav-item {
+    @apply mx-0;
+  }
+
+  .nav-link {
+    @apply rounded-full bg-[#F8FAFC] px-4 py-2 text-sm font-medium text-[#334155] hover:bg-[#EBF3FA] hover:text-[#35669A];
+  }
+
+  .nav-link.is-active {
+    @apply bg-[#EBF3FA] font-semibold text-[#35669A];
+  }
 }
 
 .nav-dropdown-list {

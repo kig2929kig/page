@@ -279,9 +279,9 @@ export default function Calendar({
 
   return (
     <div>
-      {/* toolbar: mobile two rows (arrows + centered title, then legend + today) */}
-      <div className="mb-3 md:hidden">
-        <div className="flex items-center gap-2">
+      {/* toolbar: mobile compact row (‹ title [오늘] ›) with legend underneath */}
+      <div className="mb-2 md:hidden">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={handlePrev}
@@ -295,6 +295,13 @@ export default function Calendar({
           </h2>
           <button
             type="button"
+            onClick={handleToday}
+            className="inline-flex h-9 shrink-0 items-center rounded-full bg-[#EBF3FA] px-3.5 text-[13px] font-semibold text-primary transition hover:bg-primary hover:text-white"
+          >
+            오늘
+          </button>
+          <button
+            type="button"
             onClick={handleNext}
             aria-label="다음 달"
             className={navButtonClass}
@@ -302,16 +309,7 @@ export default function Calendar({
             {nextIcon}
           </button>
         </div>
-        <div className="mt-2.5 flex items-center justify-between gap-3">
-          {legend}
-          <button
-            type="button"
-            onClick={handleToday}
-            className={todayButtonClass}
-          >
-            오늘
-          </button>
-        </div>
+        <div className="mt-2">{legend}</div>
       </div>
 
       {/* toolbar: desktop single row */}
