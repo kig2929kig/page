@@ -1,9 +1,10 @@
 ---
 import config from "@/config/config.json";
 import {
+  IoCheckmarkOutline,
+  IoLinkOutline,
   IoLogoFacebook,
   IoLogoLinkedin,
-  IoLogoPinterest,
   IoLogoTwitter,
 } from "react-icons/io5";
 
@@ -11,7 +12,7 @@ const { base_url } = config.site;
 const { title, description, slug, className } = Astro.props;
 ---
 
-<ul class={`${className}`}>
+<ul class={`social-share ${className ?? ""}`}>
   <li class="inline-block">
     <a
       aria-label="facebook share button"
@@ -25,7 +26,7 @@ const { title, description, slug, className } = Astro.props;
   <li class="inline-block">
     <a
       aria-label="twitter share button"
-      href={`https://twitter.com/intent/tweet/?text=${title}&amp;url=${base_url}/${slug}`}
+      href={`https://twitter.com/intent/tweet/?text=${title}&url=${base_url}/${slug}`}
       target="_blank"
       rel="noreferrer noopener"
     >
@@ -43,13 +44,85 @@ const { title, description, slug, className } = Astro.props;
     </a>
   </li>
   <li class="inline-block">
-    <a
-      aria-label="pinterest share button"
-      href={`https://pinterest.com/pin/create/button/?url=${base_url}/${slug}&media=&description=${description}`}
-      target="_blank"
-      rel="noreferrer noopener"
-    >
-      <IoLogoPinterest />
-    </a>
+    <button type="button" data-copy-link title="링크 복사">
+      <span data-copy-icon="link" class="inline-flex"
+        ><IoLinkOutline aria-hidden="true" /></span
+      >
+      <span data-copy-icon="check" class="hidden"
+        ><IoCheckmarkOutline aria-hidden="true" /></span
+      >
+      <span data-copy-label aria-live="polite">링크 복사</span>
+    </button>
   </li>
 </ul>
+
+<script>
+  function bindCopyLinkButtons() {
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-copy-link]")
+      .forEach((button) => {
+        if (button.dataset.copyBound === "true") return;
+        button.dataset.copyBound = "true";
+
+        let resetTimer: number | undefined;
+
+        const setState = (copied: boolean, message: string) => {
+          const label = button.querySelector<HTMLElement>("[data-copy-label]");
+          const linkIcon = button.querySelector<HTMLElement>(
+            '[data-copy-icon="link"]',
+          );
+          const checkIcon = button.querySelector<HTMLElement>(
+            '[data-copy-icon="check"]',
+          );
+          if (label) label.textContent = message;
+          linkIcon?.classList.toggle("hidden", copied);
+          checkIcon?.classList.toggle("hidden", !copied);
+          if (copied) {
+            button.dataset.copied = "true";
+          } else {
+            delete button.dataset.copied;
+          }
+        };
+
+        button.addEventListener("click", async () => {
+          const url = window.location.href;
+          let copied = false;
+
+          try {
+            if (navigator.clipboard?.writeText) {
+              await navigator.clipboard.writeText(url);
+              copied = true;
+            }
+          } catch {
+            copied = false;
+          }
+
+          if (!copied) {
+            try {
+              const textarea = document.createElement("textarea");
+              textarea.value = url;
+              textarea.setAttribute("readonly", "");
+              textarea.style.position = "fixed";
+              textarea.style.top = "0";
+              textarea.style.left = "-9999px";
+              document.body.appendChild(textarea);
+              textarea.select();
+              copied = document.execCommand("copy");
+              textarea.remove();
+            } catch {
+              copied = false;
+            }
+          }
+
+          setState(copied, copied ? "복사됨!" : "복사 실패");
+          window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            setState(false, "링크 복사");
+          }, 2000);
+        });
+      });
+  }
+
+  bindCopyLinkButtons();
+  document.addEventListener("astro:page-load", bindCopyLinkButtons);
+</script>

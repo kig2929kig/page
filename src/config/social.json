@@ -2,18 +2,13 @@
   "main": [
     {
       "name": "GitHub",
-      "icon": "FaGithub",
+      "icon": "FiGithub",
       "link": "https://github.com/kig2929kig"
     },
     {
       "name": "Email",
-      "icon": "FaEnvelope",
+      "icon": "FiMail",
       "link": "mailto:kig2929kig@gmail.com"
-    },
-    {
-      "name": "RSS",
-      "icon": "FaRss",
-      "link": "/rss.xml"
     }
   ]
 }

@@ -1,6 +1,7 @@
 ---
 import { getSinglePage } from "@/lib/contentParser.astro";
 import dateFormat from "@/lib/utils/dateFormat";
+import { imageDimensions } from "@/lib/utils/imageDimensions";
 import { humanize, plainify, slugify } from "@/lib/utils/textConverter";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
@@ -29,26 +30,24 @@ const { className, posts, fluid } = Astro.props;
           <article
             class:list={[
               "h-full overflow-hidden rounded-2xl bg-white ring-1 ring-[#E8EEF5] shadow-[0_1px_3px_rgba(15,23,42,0.05)]",
-              featured && "md:grid md:grid-cols-2",
+              featured && "md:grid md:grid-cols-2 md:items-center",
             ]}
           >
             {post.data.image && (
               <a
                 href={`/blog/${post.id}/`}
-                class="group block overflow-hidden bg-[#FFF8EC]"
+                class:list={[
+                  "group block overflow-hidden bg-[#FFF8EC]",
+                  featured && "md:self-center",
+                ]}
                 aria-label={post.data.title}
               >
                 <Image
-                  class:list={[
-                    "w-full bg-[#FFF8EC] object-contain transition duration-300 group-hover:scale-[1.02]",
-                    featured
-                      ? "aspect-[1344/630] md:h-full md:min-h-[300px]"
-                      : "aspect-[16/9]",
-                  ]}
+                  class="aspect-[1344/630] w-full bg-[#FFF8EC] object-contain transition duration-300 group-hover:scale-[1.02]"
                   src={post.data.image}
                   alt={post.data.title}
-                  width={featured ? 800 : 560}
-                  height={featured ? 450 : 315}
+                  width={featured ? 936 : 560}
+                  height={imageDimensions(post.data.image, featured ? 936 : 560).height}
                   loading={i === 0 ? "eager" : "lazy"}
                 />
               </a>

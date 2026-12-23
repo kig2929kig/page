@@ -37,6 +37,14 @@
     {
       "name": "태그",
       "url": "/tags/"
+    },
+    {
+      "name": "일정",
+      "url": "/calendar/"
+    },
+    {
+      "name": "자료실",
+      "url": "/resources/"
     }
   ]
 }

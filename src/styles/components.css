@@ -78,9 +78,15 @@
 .social-share {
   @apply space-x-1;
   li {
-    @apply inline-block;
+    @apply inline-block align-middle;
     a {
-      @apply block p-3 transition transition duration-300 hover:text-primary;
+      @apply block p-3 transition duration-300 hover:text-primary;
+    }
+    button {
+      @apply inline-flex cursor-pointer items-center gap-1.5 p-3 text-base leading-none transition duration-300 hover:text-primary;
+    }
+    button[data-copied="true"] {
+      @apply text-primary;
     }
   }
 }
@@ -254,9 +260,10 @@
     @apply inline-flex;
   }
   a {
-    @apply block text-[#475569] transition-colors duration-200 hover:text-primary;
+    @apply block text-[#64748B] transition-colors duration-200 hover:text-primary;
   }
   svg {
     @apply h-[18px] w-[18px];
+    stroke-width: 1.6;
   }
 }
