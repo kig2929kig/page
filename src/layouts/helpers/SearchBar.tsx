@@ -2,7 +2,6 @@ import dateFormat from "@/lib/utils/dateFormat";
 import { humanize, slugify } from "@/lib/utils/textConverter";
 import Fuse from "fuse.js";
 import React, { useEffect, useRef, useState } from "react";
-import { BiCalendarEdit, BiCategoryAlt } from "react-icons/bi";
 
 export type SearchItem = {
   slug: string;
@@ -17,6 +16,85 @@ interface Props {
 interface SearchResult {
   item: SearchItem;
   refIndex: number;
+}
+
+
+function PostCard({ item }: { item: SearchItem }) {
+  const categories: string[] = item.data.categories ?? [];
+  const tags: string[] = (item.data.tags ?? []).filter(
+    (tag: string) => !categories.includes(tag),
+  );
+  const author: string | undefined = item.data.authors?.[0];
+  return (
+    <article className="h-full overflow-hidden rounded-3xl bg-white ring-1 ring-[#E3E9F2] shadow-[0_8px_30px_rgba(53,102,154,0.07)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(53,102,154,0.13)]">
+      {item.data.image && (
+        <a
+          href={`/${item.slug}`}
+          className="group block overflow-hidden bg-[#FFF8EC]"
+          aria-label={item.data.title}
+        >
+          <img
+            className="aspect-[1344/630] w-full bg-[#FFF8EC] object-contain transition duration-300 group-hover:scale-[1.02]"
+            src={item.data.image}
+            alt={item.data.title}
+            width={560}
+            height={263}
+            loading="lazy"
+          />
+        </a>
+      )}
+      <div className="flex flex-col px-5 py-5 md:px-7 md:py-6">
+        {categories.length > 0 && (
+          <ul className="mb-3 flex flex-wrap gap-2">
+            {categories.map((category) => (
+              <li key={category}>
+                <a
+                  href={`/categories/${slugify(category)}/`}
+                  className="inline-block rounded-full bg-[#DCEBF8] px-3 py-1 text-xs font-bold text-[#1E4E79] ring-1 ring-[#B9D2EA] transition hover:bg-[#C7DCEF]"
+                >
+                  {humanize(category)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+        <h3 className="mb-2.5 text-[20px] leading-snug font-bold tracking-tight break-keep text-balance text-[#0F172A]">
+          <a
+            href={`/${item.slug}`}
+            className="block transition duration-300 hover:text-primary"
+          >
+            {item.data.title}
+          </a>
+        </h3>
+        <p className="line-clamp-3 text-[15px] leading-relaxed break-keep text-[#334155]">
+          {item.data.description ?? ""}
+        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-medium whitespace-nowrap text-[#334155]">
+          {author && (
+            <a href="/about/" className="font-medium hover:text-primary">
+              {author}
+            </a>
+          )}
+          {author && <span aria-hidden="true">·</span>}
+          <time>{dateFormat(item.data.date)}</time>
+        </div>
+        {tags.length > 0 && (
+          <ul className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+            {tags.map((tag) => (
+              <li key={tag}>
+                <a
+                  href={`/tags/${slugify(tag)}/`}
+                  className="inline-block rounded-md bg-[#EEF4FA] px-2.5 py-1 text-[13px] font-semibold text-[#1E293B] ring-1 ring-[#D6E3F0] transition hover:bg-[#DCEBF8] hover:text-[#1E4E79]"
+                >
+                  #{humanize(tag)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </article>
+  );
 }
 
 export default function SearchBar({ searchList }: Props) {
@@ -116,7 +194,7 @@ export default function SearchBar({ searchList }: Props) {
               key={keyword}
               type="button"
               onClick={() => setInputVal(keyword)}
-              className="rounded-full bg-[#EBF3FA] px-3 py-1 text-sm font-medium text-[#35669A] transition hover:bg-[#DCEBF8]"
+              className="rounded-full bg-[#DCEBF8] px-3 py-1 text-sm font-semibold text-[#1E4E79] ring-1 ring-[#B9D2EA] transition hover:bg-[#DCEBF8]"
             >
               {keyword}
             </button>
@@ -138,78 +216,20 @@ export default function SearchBar({ searchList }: Props) {
       {inputVal.length <= 1 && recentPosts.length > 0 && (
         <div className="mt-10 border-t border-[#E8EEF5] pt-7">
           <h2 className="mb-4 text-lg font-bold text-[#0F172A]">최근 글</h2>
-          <ul className="space-y-2.5">
+          <div className="row gy-5 gx-4">
             {recentPosts.map((item) => (
-              <li key={item.slug}>
-                <a
-                  href={`/${item.slug}`}
-                  className="text-[15px] font-medium text-[#334155] transition hover:text-primary"
-                >
-                  {item.data.title}
-                </a>
-                <span className="ml-2 text-[13px] text-[#334155]">
-                  {dateFormat(item.data.date)}
-                </span>
-              </li>
+              <div key={item.slug} className="col-12 sm:col-6">
+                <PostCard item={item} />
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       )}
 
-      <div className="row">
+      <div className="row gy-5 gx-4">
         {searchResults?.map(({ item }) => (
-          <div key={item.slug} className={"col-12 mb-8 sm:col-6"}>
-            {item.data.image && (
-              <a
-                href={`/${item.slug}`}
-                className="rounded-lg block hover:text-primary overflow-hidden group"
-              >
-                <img
-                  className="aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-[1.03]"
-                  src={item.data.image}
-                  alt={item.data.title}
-                  width={445}
-                  height={230}
-                />
-              </a>
-            )}
-
-            <ul className="mt-4 mb-2 flex flex-wrap items-center text-sm text-[#334155]">
-              <li className="mr-5 flex items-center flex-wrap font-medium">
-                <BiCalendarEdit className="mr-1 h-5 w-5 text-gray-600" />
-                <>{dateFormat(item.data.date)}</>
-              </li>
-              <li className="mr-5 flex items-center flex-wrap">
-                <BiCategoryAlt className="mr-1 h-[18px] w-[18px] text-gray-600" />
-                <>
-                  <ul>
-                    {item.data.categories.map((category: string, i: number) => (
-                      <li key={i} className="inline-block">
-                        <a
-                          href={`/categories/${slugify(category)}/`}
-                          className="mr-2 hover:text-primary font-medium"
-                        >
-                          {humanize(category)}
-                          {i !== item.data.categories.length - 1 && ","}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              </li>
-            </ul>
-
-            <h3 className="mb-2">
-              <a
-                href={`/${item.slug}`}
-                className="block hover:text-primary transition duration-300"
-              >
-                {item.data.title}
-              </a>
-            </h3>
-            <p className="line-clamp-2 text-[15px] leading-relaxed text-[#334155]">
-              {item.data.description ?? ""}
-            </p>
+          <div key={item.slug} className="col-12 sm:col-6">
+            <PostCard item={item} />
           </div>
         ))}
       </div>

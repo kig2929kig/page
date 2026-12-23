@@ -31,7 +31,7 @@ const OBSERVANCE = {
 // pastel blue so they read as a third, distinct kind: 공휴일 / 기념일 / 일정.
 const PUBLIC_EVENT = {
   badgeBg: "#EBF3FA",
-  badgeText: "#35669A",
+  badgeText: "#1E4E79",
   dot: "#4A7FB5",
   ring: "#C5DBEF",
 } as const;
@@ -143,7 +143,7 @@ function EventRow({
             holiday
               ? "bg-[#FEE2E2] font-bold text-[#B91C1C]"
               : isPublic
-                ? "bg-[#EBF3FA] font-semibold text-[#35669A]"
+                ? "bg-[#DCEBF8] font-bold text-[#1E4E79]"
                 : "bg-[#F1ECFA] font-semibold text-[#63509B]",
           )}
         >
@@ -162,7 +162,7 @@ function EventRow({
         </span>
       </div>
       {meta && (
-        <p className="mt-1 text-xs text-[#64748B] md:text-sm">{meta}</p>
+        <p className="mt-1 text-xs text-[#475569] md:text-sm">{meta}</p>
       )}
     </li>
   );
@@ -302,7 +302,14 @@ export default function Calendar({
   );
 
   const legend = (
-    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-[#64748B] md:justify-end md:text-sm">
+    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-medium text-[#475569] md:justify-end md:text-sm">
+      <span className="inline-flex items-center gap-1.5">
+        <span
+          className="h-2.5 w-2.5 rounded-full bg-primary ring-2 ring-[#C7DCEF]"
+          aria-hidden="true"
+        />
+        오늘
+      </span>
       <span className="inline-flex items-center gap-1.5">
         <span
           className="h-2 w-2 rounded-full bg-[#DC2626]"
@@ -406,10 +413,10 @@ export default function Calendar({
             className={cx(
               "pb-1 text-center text-xs font-semibold md:text-sm",
               index === 0
-                ? "text-[#C7839C]"
+                ? "text-[#A63D63]"
                 : index === 6
-                  ? "text-[#5C8DBE]"
-                  : "text-[#64748B]",
+                  ? "text-[#2F5D8A]"
+                  : "text-[#475569]",
             )}
           >
             {weekday}
@@ -431,14 +438,14 @@ export default function Calendar({
               : "bg-primary text-white"
             : !cell.inMonth
               ? hasHoliday
-                ? "text-[#DC2626] opacity-55"
-                : "text-[#B9C5D4]"
+                ? "text-[#B91C1C]"
+                : "text-[#7C8DA6]"
               : hasHoliday
                 ? "text-[#DC2626]"
                 : weekday === 0
-                  ? "text-[#C7839C]"
+                  ? "text-[#A63D63]"
                   : weekday === 6
-                    ? "text-[#3F73A8]"
+                    ? "text-[#2F5D8A]"
                     : "text-dark";
           const cellStateClass = isSelected
             ? "bg-[#EBF3FA] ring-[#8FB5DA] hover:bg-[#EBF3FA] hover:ring-[#8FB5DA]"
@@ -509,7 +516,7 @@ export default function Calendar({
                   );
                 })}
                 {items.length > 2 && (
-                  <span className="px-1 text-[11px] font-medium leading-4 text-[#64748B]">
+                  <span className="px-1 text-[11px] font-semibold leading-4 text-[#475569]">
                     +{items.length - 2}건
                   </span>
                 )}
@@ -536,9 +543,21 @@ export default function Calendar({
         })}
       </div>
 
+      {cells.every(
+        (cell) =>
+          !cell.inMonth || (eventsByDate.get(cell.dateKey) ?? []).length === 0,
+      ) && (
+        <p
+          className="mt-4 text-sm font-medium text-[#475569]"
+          aria-live="polite"
+        >
+          이 달에는 등록된 공개 일정이 없습니다.
+        </p>
+      )}
+
       {/* connection notice (read-only viewer) */}
       {!icsUrl && (
-        <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-[#64748B] md:text-sm">
+        <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-[#475569] md:text-sm">
           <span
             className="mt-[0.45rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[#C5D2E0]"
             aria-hidden="true"
@@ -577,7 +596,7 @@ export default function Calendar({
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-[#64748B]">
+          <p className="text-sm font-medium text-[#475569]">
             등록된 공개 일정이 없습니다.
           </p>
         )}

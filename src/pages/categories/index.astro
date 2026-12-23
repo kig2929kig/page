@@ -3,7 +3,7 @@ import Base from "@/layouts/Base.astro";
 import { getTaxonomyWithCounts } from "@/lib/taxonomyParser.astro";
 import { humanize } from "@/lib/utils/textConverter";
 import { getSinglePage } from "@/lib/contentParser.astro";
-import dateFormat from "@/lib/utils/dateFormat";
+import Posts from "@/components/Posts.astro";
 import { sortByDate } from "@/lib/utils/sortFunctions";
 
 const categories = await getTaxonomyWithCounts("posts", "categories");
@@ -29,7 +29,7 @@ import { BiCategoryAlt } from "react-icons/bi";
               >
                 <BiCategoryAlt className="mr-1 h-6 w-6 scale-75 text-primary transition group-hover:text-white" />
                 <span>{humanize(category.name || "")}</span>
-                <span class="inline-flex min-w-6 items-center justify-center rounded-full bg-white px-2 py-0.5 text-xs leading-4 font-semibold text-[#35669A] ring-1 ring-[#E3E9F2] transition group-hover:bg-white/20 group-hover:text-white group-hover:ring-white/30">
+                <span class="inline-flex min-w-6 items-center justify-center rounded-full bg-white px-2 py-0.5 text-xs leading-4 font-bold text-[#1E4E79] ring-1 ring-[#E3E9F2] transition group-hover:bg-white/20 group-hover:text-white group-hover:ring-white/30">
                   {category.count}
                 </span>
               </a>
@@ -39,30 +39,7 @@ import { BiCategoryAlt } from "react-icons/bi";
       </ul>
       <div class="mt-10 border-t border-[#E8EEF5] pt-7">
         <h2 class="mb-4 text-lg font-bold text-[#0F172A]">최근 글</h2>
-        <ul class="grid gap-3 sm:grid-cols-2">
-          {
-            recentPosts.map((post) => (
-              <li>
-                <a
-                  href={`/blog/${post.id}/`}
-                  class="block h-full rounded-2xl bg-[#F8FAFC] px-5 py-4 ring-1 ring-[#E8EEF5] transition hover:bg-[#EBF3FA]"
-                >
-                  <span class="block text-[15px] font-semibold break-keep text-[#0F172A]">
-                    {post.data.title}
-                  </span>
-                  {post.data.description && (
-                    <span class="mt-1 line-clamp-2 block text-sm leading-relaxed break-keep text-[#334155]">
-                      {post.data.description}
-                    </span>
-                  )}
-                  <span class="mt-2 block text-[13px] text-[#334155]">
-                    {dateFormat(post.data.date!)}
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+        <Posts posts={recentPosts} fluid={false} />
       </div>
     </div>
   </section>

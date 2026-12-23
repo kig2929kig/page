@@ -29,8 +29,8 @@ const { title, description, authors, categories, image, date, tags } =
 const imageDims = image ? imageDimensions(image, 1344) : null;
 ---
 
-<section class="section pb-12">
-  <div class="container surface py-8 md:py-10">
+<section class="section pt-4 pb-8 md:pt-6">
+  <div class="container surface py-6 md:py-8">
     <article class="row justify-center">
       <div class="col-12 text-left">
         <div class="mx-auto w-full max-w-[720px]">
@@ -137,7 +137,7 @@ const imageDims = image ? imageDimensions(image, 1344) : null;
               <aside class="mt-10 flex items-center gap-4 rounded-2xl bg-[#F8FAFC] px-5 py-4 ring-1 ring-[#E8EEF5]">
                 
                 <div class="min-w-0">
-                  <p class="font-bold text-[#0F172A]">{author.data.title}</p>
+                  <p class="font-bold text-[#0F172A]">{author.data.title} · 김부장</p>
                   <p class="mt-0.5 text-sm leading-relaxed text-[#334155]">
                     {author.data.description}
                   </p>
@@ -152,10 +152,19 @@ const imageDims = image ? imageDimensions(image, 1344) : null;
             ))
         }
 
+        <div class="mt-10 border-t border-[#E8EEF5] pt-6">
+          <a
+            href="/"
+            class="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-[#1E4E79] ring-1 ring-[#C7DCEF] transition hover:bg-[#EBF3FA]"
+          >
+            ← 목록으로
+          </a>
+        </div>
+
         {
           (prevPost || nextPost) && (
             <nav
-              class="mt-10 grid gap-3 border-t border-[#E8EEF5] pt-6 sm:grid-cols-2"
+              class="mt-4 grid gap-3 sm:grid-cols-2"
               aria-label="이전 글 / 다음 글"
             >
               {prevPost && (

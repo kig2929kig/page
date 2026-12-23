@@ -15,32 +15,32 @@ const { title, description, slug, className } = Astro.props;
 <ul class={`social-share ${className ?? ""}`}>
   <li class="inline-block">
     <a
-      aria-label="facebook share button"
+      aria-label="페이스북에 공유"
       href={`https://facebook.com/sharer/sharer.php?u=${base_url}/${slug}`}
       target="_blank"
       rel="noreferrer noopener"
     >
-      <IoLogoFacebook />
+      <IoLogoFacebook aria-hidden="true" /><span>페이스북</span>
     </a>
   </li>
   <li class="inline-block">
     <a
-      aria-label="twitter share button"
+      aria-label="X에 공유"
       href={`https://twitter.com/intent/tweet/?text=${title}&url=${base_url}/${slug}`}
       target="_blank"
       rel="noreferrer noopener"
     >
-      <IoLogoTwitter />
+      <IoLogoTwitter aria-hidden="true" /><span>X</span>
     </a>
   </li>
   <li class="inline-block">
     <a
-      aria-label="linkedin share button"
+      aria-label="링크드인에 공유"
       href={`https://www.linkedin.com/shareArticle?mini=true&url=${base_url}/${slug}&title=${title}&summary=${description}&source=${base_url}`}
       target="_blank"
       rel="noreferrer noopener"
     >
-      <IoLogoLinkedin />
+      <IoLogoLinkedin aria-hidden="true" /><span>링크드인</span>
     </a>
   </li>
   <li class="inline-block">
