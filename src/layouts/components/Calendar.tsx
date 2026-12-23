@@ -13,10 +13,18 @@ import {
 import type { CalendarEventItem } from "@/lib/calendar/types";
 import { useEffect, useMemo, useState } from "react";
 
-// Read-only pastel palette for public Google Calendar (.ics) events.
-const EVENT_PALETTE = {
-  bg: "#F1ECFA",
-  text: "#63509B",
+// Read-only palette for the public Google Calendar (.ics) events.
+// Statutory public holidays (description "공휴일") stand out in vivid red,
+// while observances (description "기념일") stay in a calm soft violet.
+const HOLIDAY = {
+  badgeBg: "#FEE2E2",
+  badgeText: "#B91C1C",
+  dot: "#DC2626",
+  dateText: "#DC2626",
+} as const;
+const OBSERVANCE = {
+  badgeBg: "#F1ECFA",
+  badgeText: "#63509B",
   dot: "#8E75C9",
 } as const;
 
@@ -31,6 +39,16 @@ interface CalendarProps {
 
 function cx(...classes: Array<string | false | null | undefined>): string {
   return classes.filter(Boolean).join(" ");
+}
+
+/** Google's ko.south_korea#holiday feed marks statutory days off as "공휴일". */
+function isStatutoryHoliday(event: CalendarEventItem): boolean {
+  const firstLine = (event.description ?? "")
+    .replace(/\r/g, "")
+    .trim()
+    .split("\n")[0]
+    ?.trim();
+  return firstLine === "공휴일";
 }
 
 function timeLabel(item: {
@@ -70,37 +88,43 @@ function EventRow({
   item: CalendarEventItem;
   label: string;
 }) {
-  const meta = [timeLabel(item), item.location].filter(Boolean).join(" · ");
+  const holiday = isStatutoryHoliday(item);
+  const meta = [label, timeLabel(item), item.location]
+    .filter(Boolean)
+    .join(" · ");
+  const chipLabel = holiday ? "공휴일" : "기념일";
   return (
-    <li className="rounded-xl bg-white p-3 ring-1 ring-[#E8EEF5] md:p-4">
-      <div className="flex items-start gap-3">
+    <li
+      className={cx(
+        "rounded-xl bg-white p-3.5 ring-1 sm:p-4",
+        holiday ? "ring-[#FECACA]" : "ring-[#E8EEF5]",
+      )}
+    >
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span className="min-w-0 break-words text-sm font-bold text-dark md:text-base">
+          {eventTitle(item)}
+        </span>
         <span
-          className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold md:text-xs"
-          style={{ backgroundColor: EVENT_PALETTE.bg, color: EVENT_PALETTE.text }}
+          className={cx(
+            "inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] leading-4",
+            holiday
+              ? "bg-[#FEE2E2] font-bold text-[#B91C1C]"
+              : "bg-[#F1ECFA] font-semibold text-[#63509B]",
+          )}
         >
           <span
-            className="h-1.5 w-1.5 rounded-full"
-            style={{ backgroundColor: EVENT_PALETTE.dot }}
+            className={cx(
+              "h-1.5 w-1.5 rounded-full",
+              holiday ? "bg-[#DC2626]" : "bg-[#8E75C9]",
+            )}
             aria-hidden="true"
           />
-          {label}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block break-words text-sm font-semibold text-dark md:text-base">
-            {eventTitle(item)}
-          </span>
-          {meta && (
-            <span className="mt-1 block text-xs text-[#64748B] md:text-sm">
-              {meta}
-            </span>
-          )}
-          {item.description && (
-            <span className="mt-1.5 block whitespace-pre-line break-words text-xs leading-relaxed text-[#64748B] md:text-sm">
-              {item.description}
-            </span>
-          )}
+          {chipLabel}
         </span>
       </div>
+      {meta && (
+        <p className="mt-1 text-xs text-[#64748B] md:text-sm">{meta}</p>
+      )}
     </li>
   );
 }
@@ -199,34 +223,110 @@ export default function Calendar({
   };
 
   const navButtonClass =
-    "inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#475569] ring-1 ring-[#E3E9F2] transition hover:bg-[#EBF3FA] hover:text-primary hover:ring-[#C7DCEF] md:h-10 md:w-10";
+    "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#475569] ring-1 ring-[#E3E9F2] transition hover:bg-[#EBF3FA] hover:text-primary hover:ring-[#C7DCEF]";
+  const todayButtonClass =
+    "inline-flex h-10 shrink-0 items-center rounded-full bg-[#EBF3FA] px-4 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white";
+  const monthTitleClass =
+    "flex-1 text-center text-lg font-bold text-dark sm:text-xl md:min-w-[9rem] md:flex-none md:text-2xl";
+
+  const prevIcon = (
+    <svg
+      viewBox="0 0 20 20"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12.5 4.5 7 10l5.5 5.5" />
+    </svg>
+  );
+  const nextIcon = (
+    <svg
+      viewBox="0 0 20 20"
+      className="h-4 w-4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M7.5 4.5 13 10l-5.5 5.5" />
+    </svg>
+  );
+
+  const legend = (
+    <div className="flex items-center justify-center gap-4 text-xs text-[#64748B] md:justify-end md:text-sm">
+      <span className="inline-flex items-center gap-1.5">
+        <span
+          className="h-2 w-2 rounded-full bg-[#DC2626]"
+          aria-hidden="true"
+        />
+        공휴일
+      </span>
+      <span className="inline-flex items-center gap-1.5">
+        <span
+          className="h-2 w-2 rounded-full bg-[#8E75C9]"
+          aria-hidden="true"
+        />
+        기념일
+      </span>
+    </div>
+  );
 
   return (
     <div>
-      {/* toolbar */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-        <div className="flex items-center gap-1.5 md:gap-2">
+      {/* toolbar: mobile two rows (arrows + centered title, then legend + today) */}
+      <div className="mb-3 md:hidden">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={handlePrev}
             aria-label="이전 달"
             className={navButtonClass}
           >
-            <svg
-              viewBox="0 0 20 20"
-              className="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12.5 4.5 7 10l5.5 5.5" />
-            </svg>
+            {prevIcon}
+          </button>
+          <h2 className={monthTitleClass} aria-live="polite">
+            {formatMonthTitle(view)}
+          </h2>
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="다음 달"
+            className={navButtonClass}
+          >
+            {nextIcon}
+          </button>
+        </div>
+        <div className="mt-2.5 flex items-center justify-between gap-3">
+          {legend}
+          <button
+            type="button"
+            onClick={handleToday}
+            className={todayButtonClass}
+          >
+            오늘
+          </button>
+        </div>
+      </div>
+
+      {/* toolbar: desktop single row */}
+      <div className="mb-4 hidden md:flex md:items-center md:justify-between md:gap-4">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="이전 달"
+            className={navButtonClass}
+          >
+            {prevIcon}
           </button>
           <h2
-            className="min-w-[6.5rem] text-center text-lg font-bold text-dark sm:min-w-[7.5rem] md:min-w-[9rem] md:text-2xl"
+            className="min-w-[9rem] text-center text-2xl font-bold text-dark"
             aria-live="polite"
           >
             {formatMonthTitle(view)}
@@ -237,39 +337,17 @@ export default function Calendar({
             aria-label="다음 달"
             className={navButtonClass}
           >
-            <svg
-              viewBox="0 0 20 20"
-              className="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M7.5 4.5 13 10l-5.5 5.5" />
-            </svg>
+            {nextIcon}
           </button>
           <button
             type="button"
             onClick={handleToday}
-            className="ml-1 inline-flex h-9 items-center rounded-full bg-[#EBF3FA] px-3.5 text-sm font-semibold text-primary transition hover:bg-primary hover:text-white md:h-10"
+            className={cx(todayButtonClass, "ml-1")}
           >
             오늘
           </button>
         </div>
-        {icsUrl && (
-          <div className="flex items-center gap-3 text-xs text-[#64748B] md:gap-4 md:text-sm">
-            <span className="inline-flex items-center gap-1.5">
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: EVENT_PALETTE.dot }}
-                aria-hidden="true"
-              />
-              {label}
-            </span>
-          </div>
-        )}
+        {icsUrl && legend}
       </div>
 
       {/* weekday header */}
@@ -298,15 +376,22 @@ export default function Calendar({
           const isToday = cell.dateKey === todayKey;
           const isSelected = cell.dateKey === selectedKey;
           const weekday = weekdayOfDateKey(cell.dateKey);
+          const hasHoliday = items.some(isStatutoryHoliday);
           const dayNumberClass = isToday
-            ? "bg-primary text-white"
+            ? hasHoliday
+              ? "bg-[#DC2626] text-white ring-2 ring-[#FECACA]"
+              : "bg-primary text-white"
             : !cell.inMonth
-              ? "text-[#B9C5D4]"
-              : weekday === 0
-                ? "text-[#C7839C]"
-                : weekday === 6
-                  ? "text-[#3F73A8]"
-                  : "text-dark";
+              ? hasHoliday
+                ? "text-[#DC2626] opacity-55"
+                : "text-[#B9C5D4]"
+              : hasHoliday
+                ? "text-[#DC2626]"
+                : weekday === 0
+                  ? "text-[#C7839C]"
+                  : weekday === 6
+                    ? "text-[#3F73A8]"
+                    : "text-dark";
           const cellStateClass = isSelected
             ? "bg-[#EBF3FA] ring-[#8FB5DA] hover:bg-[#EBF3FA] hover:ring-[#8FB5DA]"
             : isToday
@@ -324,14 +409,15 @@ export default function Calendar({
               aria-current={isToday ? "date" : undefined}
               aria-label={`${cell.dateKey}${items.length ? `, 일정 ${items.length}건` : ""}`}
               className={cx(
-                "group relative flex min-h-[3.4rem] min-w-0 flex-col rounded-xl px-1 pb-1.5 pt-1 text-left ring-1 transition sm:min-h-[4.5rem] md:min-h-[6.25rem] md:px-2 md:pb-2 md:pt-1.5",
+                "group relative flex h-[3.25rem] min-w-0 flex-col rounded-xl px-1 pb-1.5 pt-1 text-left ring-1 transition sm:h-[4.5rem] sm:pb-2 sm:pt-1.5 md:h-auto md:min-h-[6.25rem] md:px-2 md:pb-2 md:pt-1.5",
                 cellStateClass,
               )}
             >
               <span className="flex items-center">
                 <span
                   className={cx(
-                    "inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold tabular-nums md:h-7 md:w-7 md:text-sm",
+                    "inline-flex h-6 w-6 items-center justify-center rounded-full text-xs tabular-nums md:h-7 md:w-7 md:text-sm",
+                    hasHoliday || isToday ? "font-bold" : "font-semibold",
                     dayNumberClass,
                   )}
                 >
@@ -346,23 +432,30 @@ export default function Calendar({
 
               {/* desktop: compact badges */}
               <span className="mt-1 hidden min-w-0 flex-col gap-1 md:flex">
-                {items.slice(0, 2).map((item) => (
-                  <span
-                    key={item.id}
-                    className="flex min-w-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-medium leading-4"
-                    style={{
-                      backgroundColor: EVENT_PALETTE.bg,
-                      color: EVENT_PALETTE.text,
-                    }}
-                  >
+                {items.slice(0, 2).map((item) => {
+                  const holiday = isStatutoryHoliday(item);
+                  const palette = holiday ? HOLIDAY : OBSERVANCE;
+                  return (
                     <span
-                      className="h-1.5 w-1.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: EVENT_PALETTE.dot }}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">{eventTitle(item)}</span>
-                  </span>
-                ))}
+                      key={item.id}
+                      className={cx(
+                        "flex min-w-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] leading-4",
+                        holiday ? "font-semibold" : "font-medium",
+                      )}
+                      style={{
+                        backgroundColor: palette.badgeBg,
+                        color: palette.badgeText,
+                      }}
+                    >
+                      <span
+                        className="h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: palette.dot }}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{eventTitle(item)}</span>
+                    </span>
+                  );
+                })}
                 {items.length > 2 && (
                   <span className="px-1 text-[11px] font-medium leading-4 text-[#7C8BA1]">
                     +{items.length - 2}건
@@ -379,7 +472,11 @@ export default function Calendar({
                   <span
                     key={item.id}
                     className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: EVENT_PALETTE.dot }}
+                    style={{
+                      backgroundColor: isStatutoryHoliday(item)
+                        ? HOLIDAY.dot
+                        : OBSERVANCE.dot,
+                    }}
                   />
                 ))}
                 {items.length > 3 && (
@@ -407,10 +504,10 @@ export default function Calendar({
 
       {/* day detail */}
       <section
-        className="mt-6 rounded-2xl bg-[#F8FAFC] p-4 ring-1 ring-[#E8EEF5] md:p-5"
+        className="mt-4 rounded-2xl bg-[#F8FAFC] p-3.5 ring-1 ring-[#E8EEF5] sm:p-4 md:mt-6 md:p-5"
         aria-live="polite"
       >
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 md:mb-3">
           <div className="flex items-center gap-2">
             <h3 className="text-base font-bold text-dark md:text-lg">
               {selectedKey
