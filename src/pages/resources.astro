@@ -182,15 +182,6 @@ const items = files.map((file) => {
             </svg>
             {label}
           </span>
-
-          <a
-            href={folderUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 rounded-full border border-[#DCE7F3] bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#35669A] transition hover:bg-[#EBF3FA] sm:text-[13px]"
-          >
-            드라이브에서 열기 <span aria-hidden="true">↗</span>
-          </a>
         </div>
 
         {
@@ -216,14 +207,6 @@ const items = files.map((file) => {
               <p class="mt-1.5 text-[12px] leading-relaxed text-[#64748B] sm:text-[13px]">
                 공개 폴더에 파일을 올린 뒤 동기화하면 여기에 바로 표시됩니다.
               </p>
-              <a
-                href={folderUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-5 inline-flex items-center gap-1 rounded-full border border-[#DCE7F3] bg-white px-4 py-2 text-[12px] font-semibold text-[#35669A] transition hover:bg-[#EBF3FA] sm:text-[13px]"
-              >
-                드라이브에서 열기 <span aria-hidden="true">↗</span>
-              </a>
             </div>
           ) : (
             <ul class="grid list-none gap-3 p-0 sm:grid-cols-2">
