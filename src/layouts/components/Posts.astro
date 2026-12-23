@@ -23,7 +23,7 @@ const { className, posts, fluid } = Astro.props;
   {
     posts.map((post, i: number) => (
       <div class={i === 0 && fluid != false ? "col-12" : "col-12 sm:col-6"}>
-        <article class="overflow-hidden rounded-2xl border border-[#E8EEF5] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+        <article class="overflow-hidden rounded-2xl bg-white ring-1 ring-[#E8EEF5] shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
         {post.data.image && (
           <a
             href={`/blog/${post.id}/`}
