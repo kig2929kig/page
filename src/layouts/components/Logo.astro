@@ -1,0 +1,15 @@
+---
+import config from "@/config/config.json";
+const { logo, logo_text, title } = config.site;
+---
+
+<a href="/" class="navbar-brand flex items-center gap-2.5" aria-label={title}>
+  <img
+    src={logo}
+    alt=""
+    width="36"
+    height="36"
+    class="h-9 w-9 rounded-full object-cover ring-2 ring-light"
+  />
+  <span class="logo-title">{logo_text || title}</span>
+</a>

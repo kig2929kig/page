@@ -1,0 +1,29 @@
+{
+  "site": {
+    "title": "영혼이 반쯤 빠진 김부장",
+    "base_url": "https://kig2929kig.pages.dev",
+    "base_path": "/",
+    "trailing_slash": true,
+    "favicon": "/images/favicon-192.png",
+    "logo": "/images/kimboojang-avatar.jpg",
+    "logo_width": "36",
+    "logo_height": "36",
+    "logo_text": "영혼이 반쯤 빠진 김부장"
+  },
+
+  "settings": {
+    "pagination": 5
+  },
+
+  "metadata": {
+    "meta_author": "잉구탱구",
+    "meta_image": "/images/kimboojang-hero.jpg",
+    "meta_description": "일상, IT, 그리고 가끔 드는 생각들을 편하게 적어 두는 공간입니다."
+  },
+
+  "params": {
+    "copyright": "© 2026 잉구탱구",
+    "github": "https://github.com/kig2929kig",
+    "email": "kig2929kig@gmail.com"
+  }
+}

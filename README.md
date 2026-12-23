@@ -1,7 +1,7 @@
 # 영혼이 반쯤 빠진 김부장
 
 일상, IT, 그리고 가끔 드는 생각들을 편하게 적어 두는 개인 블로그입니다.
-[Frosti](https://github.com/EveSunMaple/Frosti) 테마(Astro)를 바탕으로 만들었습니다.
+[Bookworm Light Astro](https://github.com/themefisher/bookworm-light-astro) 테마(Astro)를 바탕으로 만들었습니다.
 
 - 사이트 주소: https://kig2929kig.pages.dev/
 - 글쓴이: 잉구탱구
@@ -13,15 +13,15 @@ Node.js 22.12 이상이 필요합니다.
 
 ```sh
 npm install
-npm run build   # astro check && astro build && pagefind --site dist
+npm run build
 npm run preview
 ```
 
-- 설정: `frosti.config.yaml`
-- 글: `src/content/blog/*.md`
-- 한국어 문구: `src/i18n/translations.yaml`
-- 검색 색인은 `npm run build` 안에서 Pagefind가 `dist/pagefind`에 생성합니다.
-- 개발 서버에서 검색을 쓰려면 `npm run search:index`로 색인을 만든 뒤 `npm run dev`를 실행하세요.
+- 설정: `src/config/config.json`, `src/config/menu.json`, `src/config/social.json`, `src/config/theme.json`
+- 글: `src/content/posts/*.md`
+- 소개: `src/content/about/-index.md`
+- 이미지: `public/images/`
+- Pretendard Variable 폰트: `public/fonts/pretendard/`
 
 ## 배포
 

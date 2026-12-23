@@ -1,0 +1,19 @@
+{
+  "main": [
+    {
+      "name": "GitHub",
+      "icon": "FaGithub",
+      "link": "https://github.com/kig2929kig"
+    },
+    {
+      "name": "Email",
+      "icon": "FaEnvelope",
+      "link": "mailto:kig2929kig@gmail.com"
+    },
+    {
+      "name": "RSS",
+      "icon": "FaRss",
+      "link": "/rss.xml"
+    }
+  ]
+}

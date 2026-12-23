@@ -1,0 +1,24 @@
+---
+import SearchBar from "@/helpers/SearchBar";
+import Base from "@/layouts/Base.astro";
+import { getSinglePage } from "@/lib/contentParser.astro";
+
+// Retrieve all articles
+const posts = await getSinglePage("posts");
+
+// List of items to search in
+const searchList = posts.map((item) => ({
+  slug: `blog/${item.id}/`,
+  data: item.data,
+  content: item.body,
+}));
+---
+
+<Base title="검색">
+  <section class="section">
+    <div class="container">
+      <h1 class="h2 page-heading">검색</h1>
+      <SearchBar client:load searchList={searchList} />
+    </div>
+  </section>
+</Base>

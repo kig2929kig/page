@@ -1,100 +1,71 @@
 ---
-import MainCard from "@components/MainCard.astro";
-import BaseLayout from "@layouts/BaseLayout.astro";
-import { Icon } from "astro-icon/components";
+import Base from "@/layouts/Base.astro";
+import { markdownify } from "@/lib/utils/textConverter";
+import type { CollectionEntry } from "astro:content";
+import { getEntry, render } from "astro:content";
+
+const entry = (await getEntry("about", "-index")) as CollectionEntry<"about">;
+const { Content } = await render(entry);
+const { title, meta_title, image, what_i_do } = entry.data;
 ---
 
-<BaseLayout title="소개" description="영혼이 반쯤 빠진 김부장을 적어 두는 잉구탱구의 소개 페이지입니다.">
-  <MainCard
-    title="안녕하세요, 잉구탱구입니다"
-    description="일상과 IT, 그리고 가끔 드는 생각들을 편하게 적어 둡니다."
-    textOverlay="ABOUT"
-    infoIcon="lucide:user"
-  >
-    <div class="space-y-10 mb-4">
-      <section class="flex flex-col md:flex-row gap-8 items-center md:items-start">
-        <div class="avatar">
-          <div class="w-32 h-32 md:w-40 md:h-40 rounded-xl ring ring-primary ring-offset-base-100 ring-offset-2 overflow-hidden">
-            <img src="/profile.png" alt="잉구탱구" width="160" height="160" loading="eager" />
-          </div>
+<Base title={title} meta_title={meta_title} image={image}>
+  <section class="section">
+    <div class="container">
+      <div class="row md:gx-4 items-center">
+        <div class="sm:col-5 md:col-4">
+          {
+            image && (
+              <div class="img-cover mb-8 sm:mb-0">
+                <img
+                  src={image}
+                  width={295}
+                  height={295}
+                  alt="잉구탱구"
+                  class="rounded-lg w-full max-w-[280px] mx-auto aspect-square object-cover"
+                />
+              </div>
+            )
+          }
         </div>
+        <div class="sm:col-7 md:col-8">
+          <h1 set:html={markdownify(title)} class="h3 mb-6" />
 
-        <div class="flex-1 text-center md:text-left">
-          <h2 class="text-3xl md:text-4xl font-bold mb-2">잉구탱구</h2>
-          <p class="text-xl text-base-content/80 mb-4">기록을 좋아하는 평범한 블로거</p>
-
-          <div class="flex flex-wrap gap-3 justify-center md:justify-start mb-6">
+          <div class="content">
+            <Content />
+          </div>
+          <div class="mt-8 flex flex-wrap gap-3">
             <a
               href="https://github.com/kig2929kig"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-sm btn-outline gap-2"
+              class="btn btn-primary text-white py-2"
+              >GitHub</a
             >
-              <Icon name="lucide:github" class="w-4 h-4" />
-              <span>GitHub</span>
-            </a>
-            <a href="mailto:kig2929kig@gmail.com" class="btn btn-sm btn-outline gap-2">
-              <Icon name="lucide:mail" class="w-4 h-4" />
-              <span>이메일</span>
-            </a>
-          </div>
-
-          <p class="text-base-content/80 leading-8">
-            이곳은 “영혼이 반쯤 빠진 김부장”이라는 이름으로 운영하는 개인 공간입니다. 거창한
-            이야기보다는 하루하루 지나가는 일상, IT와 컴퓨터에 관한 이야기, 그리고 문득 떠오른
-            생각들을 부담 없이 적어 둡니다. 천천히 오셔서 편하게 보고 가세요.
-          </p>
-        </div>
-      </section>
-
-      <section>
-        <h2 class="text-2xl font-bold mb-6 flex items-center gap-2">
-          <Icon name="lucide:pen-line" class="w-6 h-6 text-primary" />
-          <span>이곳에 담는 것</span>
-        </h2>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-base-200 rounded-xl p-5">
-            <div class="text-primary mb-2">
-              <Icon name="lucide:coffee" class="w-7 h-7" />
-            </div>
-            <h3 class="font-bold text-lg mb-1">일상</h3>
-            <p class="text-sm text-base-content/75 leading-6">
-              특별할 것 없는 하루의 조각들을 잔잔하게 남깁니다.
-            </p>
-          </div>
-          <div class="bg-base-200 rounded-xl p-5">
-            <div class="text-primary mb-2">
-              <Icon name="lucide:laptop" class="w-7 h-7" />
-            </div>
-            <h3 class="font-bold text-lg mb-1">IT</h3>
-            <p class="text-sm text-base-content/75 leading-6">
-              컴퓨터와 인터넷, 유용한 도구와 팁을 쉽게 풀어 봅니다.
-            </p>
-          </div>
-          <div class="bg-base-200 rounded-xl p-5">
-            <div class="text-primary mb-2">
-              <Icon name="lucide:lightbulb" class="w-7 h-7" />
-            </div>
-            <h3 class="font-bold text-lg mb-1">생각</h3>
-            <p class="text-sm text-base-content/75 leading-6">
-              가끔 문득 드는 잡다한 생각들을 정리해 둡니다.
-            </p>
+            <a
+              href="mailto:kig2929kig@gmail.com"
+              class="btn btn-outline-primary py-2"
+              >이메일</a
+            >
           </div>
         </div>
-      </section>
-
-      <section class="bg-base-200 rounded-xl p-6">
-        <h2 class="text-xl font-bold mb-3 flex items-center gap-2">
-          <Icon name="lucide:mail" class="w-5 h-5 text-primary" />
-          <span>연락</span>
-        </h2>
-        <p class="text-base-content/80 leading-7">
-          글에 대한 이야기나 나눌 말이 있다면
-          <a href="mailto:kig2929kig@gmail.com" class="link link-primary mx-1">kig2929kig@gmail.com</a>
-          으로 편하게 메일 주세요.
-        </p>
-      </section>
+      </div>
     </div>
-  </MainCard>
-</BaseLayout>
+  </section>
+
+  <section class="section pt-0">
+    <div class="container">
+      <h2 class="page-heading mb-20 h3">{what_i_do.title}</h2>
+      <div class="row justify-center gy-4 text-center">
+        {
+          what_i_do.items.map((item: any) => (
+            <div class="lg:col-4 md:col-6">
+              <h3 class="text-dark font-bold mb-3 h4">{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
