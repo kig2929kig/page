@@ -37,7 +37,7 @@ async function main() {
 
   if (!icsUrl) {
     console.log(
-      "[calendar] icsUrl이 비어 있어 공개 일정 0건으로 스냅샷을 초기화합니다(블로그 글 발행일만 표시).",
+      "[calendar] icsUrl이 비어 있어 공개 일정 0건으로 스냅샷을 초기화합니다.",
     );
   } else {
     try {

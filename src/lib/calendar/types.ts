@@ -1,15 +1,3 @@
-export interface CalendarPostItem {
-  kind: "post";
-  id: string;
-  /** YYYY-MM-DD (Asia/Seoul) */
-  date: string;
-  /** HH:mm (Asia/Seoul) */
-  time: string | null;
-  title: string;
-  url: string;
-  category: string;
-}
-
 export interface CalendarEventItem {
   kind: "event";
   id: string;
@@ -24,7 +12,23 @@ export interface CalendarEventItem {
   location: string;
 }
 
-export type CalendarItem = CalendarPostItem | CalendarEventItem;
+/** Event written by the visitor in this browser (stored in localStorage). */
+export interface UserCalendarEvent {
+  id: string;
+  /** YYYY-MM-DD */
+  date: string;
+  title: string;
+  allDay: boolean;
+  /** HH:mm or null */
+  startTime: string | null;
+  /** HH:mm or null */
+  endTime: string | null;
+  location: string;
+  memo: string;
+  color: "blue" | "mint" | "violet" | "coral";
+  createdAt: number;
+  updatedAt: number;
+}
 
 export interface CalendarSnapshot {
   fetchedAt: string;
