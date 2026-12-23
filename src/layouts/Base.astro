@@ -108,10 +108,10 @@ const ogImage = `${config.site.base_url}${
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage} />
   </head>
-  <body>
+  <body class="flex min-h-screen flex-col">
     <TwSizeIndicator />
     <Header />
-    <main id="main-content" class="min-h-[60vh]">
+    <main id="main-content" class="min-h-[60vh] flex-1">
       <slot />
     </main>
     <Footer />

@@ -6,26 +6,36 @@ import social from "@/config/social.json";
 import { markdownify } from "@/lib/utils/textConverter";
 ---
 
-<footer class="bg-dark py-8">
-  <div class="container text-center">
+<footer class="border-t border-[#E8EEF5] bg-white">
+  <div
+    class="container flex flex-wrap items-center justify-between gap-y-2 py-4 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-y-0 md:py-5"
+  >
+    {/* copyright */}
+    <p
+      set:html={markdownify(config.params.copyright)}
+      class="text-sm text-[#64748B] md:justify-self-start"
+    />
     {/* footer menu */}
-    <ul class="mb-3 space-x-4">
+    <ul
+      class="order-3 flex w-full items-center justify-center gap-x-6 text-sm text-[#475569] md:order-none md:w-auto"
+    >
       {
-        menu.footer.map((menu) => (
-          <li class="inline-block">
+        menu.footer.map((item) => (
+          <li>
             <a
-              href={menu.url}
-              class="px-3 py-1 text-white/75 hover:text-white transition-all"
+              href={item.url}
+              class="transition-colors duration-200 hover:text-primary"
             >
-              {menu.name}
+              {item.name}
             </a>
           </li>
         ))
       }
     </ul>
     {/* social icons */}
-    <Social source={social.main} className="social-icons mb-3" />
-    {/* copyright */}
-    <p set:html={markdownify(config.params.copyright)} class="text-sm text-white/75" />
+    <Social
+      source={social.main}
+      className="footer-social order-2 md:order-none md:justify-self-end"
+    />
   </div>
 </footer>

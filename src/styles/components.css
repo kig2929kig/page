@@ -193,6 +193,15 @@
 }
 
 /* footer */
-footer p a {
-  @apply transition-all duration-200 hover:text-white;
+.footer-social {
+  @apply flex items-center gap-x-4;
+  li {
+    @apply inline-flex;
+  }
+  a {
+    @apply block text-[#64748B] transition-colors duration-200 hover:text-primary;
+  }
+  svg {
+    @apply h-[18px] w-[18px];
+  }
 }
