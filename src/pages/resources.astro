@@ -1,0 +1,79 @@
+---
+import resourcesConfig from "@/config/resources.json";
+import Base from "@/layouts/Base.astro";
+
+const folderId =
+  typeof resourcesConfig.folderId === "string"
+    ? resourcesConfig.folderId.trim()
+    : "";
+const folderUrl =
+  typeof resourcesConfig.folderUrl === "string"
+    ? resourcesConfig.folderUrl.trim()
+    : `https://drive.google.com/drive/folders/${folderId}`;
+const label = resourcesConfig.label || "공개 자료실";
+
+const embedUrl = `https://drive.google.com/embeddedfolderview?id=${encodeURIComponent(folderId)}#list`;
+const description =
+  "공개 구글 드라이브 폴더의 파일을 바로 확인하고 내려받을 수 있어요.";
+---
+
+<Base title="자료실" description={description}>
+  <section class="pt-3 pb-12 md:pt-8 md:pb-16">
+    <div class="mx-auto w-full max-w-[1000px] px-1.5 sm:px-6 md:px-8">
+      <div class="surface border border-[#EEF2F7] px-3 py-5 sm:px-6 sm:py-8 md:rounded-2xl md:px-10 md:py-10">
+        <header class="mb-4 text-center sm:mb-6 md:mb-8">
+          <h1 class="mb-1 text-2xl leading-tight font-bold text-dark sm:text-3xl md:mb-2">
+            자료실
+          </h1>
+          <p class="text-[13px] leading-snug text-[#64748B] md:text-base">
+            {description}
+          </p>
+        </header>
+
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 sm:mb-4">
+          <span
+            class="inline-flex items-center gap-1.5 rounded-full bg-[#EBF3FA] px-3 py-1.5 text-[12px] font-semibold text-[#35669A] sm:text-[13px]"
+          >
+            <svg
+              class="h-4 w-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+              ></path>
+            </svg>
+            {label}
+          </span>
+
+          <a
+            href={folderUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 rounded-full border border-[#DCE7F3] bg-white px-3.5 py-1.5 text-[12px] font-semibold text-[#35669A] transition hover:bg-[#EBF3FA] sm:text-[13px]"
+          >
+            드라이브에서 열기 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="overflow-hidden rounded-xl border border-[#EEF2F7] bg-white">
+          <iframe
+            src={embedUrl}
+            title={`${label} 구글 드라이브 폴더`}
+            class="block h-[520px] min-h-[380px] w-full border-0 bg-white"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <p class="mt-3 text-center text-[12px] leading-relaxed text-[#94A3B8] sm:text-[13px]">
+          폴더가 비어 있으면 파일이 표시되지 않습니다. 공개 자료를 업로드하면 여기에 자동으로 나타나요.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -9,6 +9,10 @@
       "url": "/calendar/"
     },
     {
+      "name": "자료실",
+      "url": "/resources/"
+    },
+    {
       "name": "소개",
       "url": "/about/"
     },
