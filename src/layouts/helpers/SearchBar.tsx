@@ -135,7 +135,7 @@ export default function SearchBar({ searchList }: Props) {
               </a>
             </h3>
             <p className="text-text line-clamp-2">
-              {item.content}
+              {item.data.description ?? ""}
             </p>
           </div>
         ))}

@@ -94,7 +94,11 @@ const { className, posts, fluid } = Astro.props;
             {post.data.title}
           </a>
         </h3>
-        <p class="text-text line-clamp-2">{plainify(post.body ?? "")}</p>
+        <p class="text-text line-clamp-2">
+          {post.data.description
+            ? post.data.description
+            : plainify(post.body ?? "")}
+        </p>
         {post.data.tags && post.data.tags.length > 0 && (
           <ul class="mt-4 flex flex-wrap items-center gap-2 text-sm">
             {post.data.tags.map((tag: string) => (
