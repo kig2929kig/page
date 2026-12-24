@@ -1,28 +1,15 @@
 ---
 import config from "@/config/config.json";
-const { logo, title } = config.site;
+const { logo_headline, logo_text } = config.site;
+const headline = logo_headline || "로그아웃";
+const sub = logo_text || config.site.title;
 ---
 
 <a
+  class="brand"
   href="/"
-  class="navbar-brand group flex min-w-0 items-center gap-2.5 sm:gap-3"
-  aria-label={`${title} 홈`}
+  aria-label={`${headline} — ${sub} 홈`}
 >
-  <img
-    src={logo}
-    alt=""
-    width="40"
-    height="40"
-    class="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-light"
-  />
-  <span class="flex min-w-0 flex-col">
-    <span
-      class="truncate text-[17px] leading-tight font-bold tracking-tight text-[#0F172A] transition-colors group-hover:text-primary min-[420px]:text-[19px] sm:text-[22px]"
-      >{title}</span
-    >
-    <span
-      class="truncate text-[11px] leading-tight font-medium text-[#334155] sm:text-xs"
-      >로그아웃 · 퇴근하고 싶어 오늘도 버티는 중</span
-    >
-  </span>
+  <span class="brand-main">{headline}<span class="dot">.</span></span>
+  <span class="brand-sub">{sub}</span>
 </a>

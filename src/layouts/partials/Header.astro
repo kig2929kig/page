@@ -1,7 +1,6 @@
 ---
 import Logo from "@/components/Logo.astro";
 import menu from "@/config/menu.json";
-import { IoSearch } from "react-icons/io5";
 
 export interface ChildNavigationLink {
   name: string;
@@ -17,6 +16,10 @@ export interface NavigationLink {
 
 const { main }: { main: NavigationLink[] } = menu;
 
+// Stablo centered header: 홈·일정·자료실 (left) | 로고 | 소개·카테고리·태그 (right)
+const leftLinks = main.slice(0, 3);
+const rightLinks = main.slice(3);
+
 const normalizePath = (value: string) => {
   const trimmed = value.replace(/\/+$/, "");
   return trimmed === "" ? "/" : trimmed;
@@ -31,117 +34,162 @@ const isActive = (url: string) => {
 };
 ---
 
-<header class="header sticky top-0 z-40 border-b border-[#E3E9F2] bg-white/90 py-2.5 shadow-[0_4px_24px_rgba(53,102,154,0.06)] backdrop-blur">
-  <nav class="navbar container">
-    <!-- logo -->
-    <div class="order-0">
-      <Logo />
-    </div>
-    <!-- navbar toggler -->
-    <input id="nav-toggle" type="checkbox" class="hidden" />
-    <label
-      id="show-button"
-      for="nav-toggle"
-      class="order-2 flex cursor-pointer items-center text-black md:order-1 md:hidden"
-    >
-      <svg
-        class="h-5 w-5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <title>메뉴 열기</title>
-        <path d="M4 7h16M4 12h16M4 17h16"></path>
-      </svg>
-    </label>
-    <label
-      id="hide-button"
-      for="nav-toggle"
-      class="order-2 hidden cursor-pointer items-center text-black md:order-1"
-    >
-      <svg
-        class="h-5 w-5"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <title>메뉴 닫기</title>
-        <path d="M6 6l12 12M18 6L6 18"></path>
-      </svg>
-    </label>
-    <!-- /navbar toggler -->
-
-    <ul
-      id="nav-menu"
-      class="navbar-nav order-3 hidden w-full max-md:absolute max-md:top-full max-md:right-0 max-md:left-0 max-md:z-50 max-md:grid-cols-3 max-md:items-center max-md:gap-2 max-md:border-b max-md:border-[#E8EEF5] max-md:bg-white max-md:px-4 max-md:py-3 max-md:shadow-md md:static md:order-1 md:flex md:w-auto md:border-0 md:bg-transparent md:p-0 md:shadow-none"
-    >
+<header class="site-header">
+  <div class="header-inner">
+    <nav class="nav nav-left" aria-label="주요 메뉴 (왼쪽)">
       {
-        main.map((menu) => (
-          <>
-            {menu.hasChildren ? (
-              <li class="nav-item nav-dropdown group relative cursor-pointer">
-                <span class="nav-link inline-flex items-center">
-                  {menu.name}
-                  <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20">
-                    <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                  </svg>
-                </span>
-                <ul class="nav-dropdown-list hidden group-hover:block md:invisible md:absolute md:block md:opacity-0 md:group-hover:visible md:group-hover:opacity-100">
-                  {menu.children?.map((child) => (
-                    <li class="nav-dropdown-item">
-                      <a href={child.url} class="nav-dropdown-link">
-                        {child.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ) : (
-              <li class="nav-item">
-                <a
-                  href={menu.url}
-                  class:list={[
-                    "nav-link block",
-                    { "is-active": isActive(menu.url) },
-                    {
-                      "nav-link-secondary":
-                        menu.url === "/calendar/" || menu.url === "/resources/",
-                    },
-                  ]}
-                  aria-current={isActive(menu.url) ? "page" : undefined}
-                >
-                  {menu.name}
-                </a>
-              </li>
-            )}
-          </>
+        leftLinks.map((item) => (
+          <a
+            href={item.url}
+            class:list={[{ active: isActive(item.url) }]}
+            aria-current={isActive(item.url) ? "page" : undefined}
+          >
+            {item.name}
+          </a>
         ))
       }
-    </ul>
-    <div class="order-1 ml-auto flex md:order-2 md:ml-0">
-      <a
-        class:list={[
-          "mr-1 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-2.5 py-2 text-base font-semibold transition hover:bg-[#EBF3FA] hover:text-primary md:mr-0",
-          currentPath === "/search"
-            ? "bg-[#EBF3FA] text-primary underline decoration-2 underline-offset-4"
-            : "text-[#334155]",
-        ]}
-        href="/search/"
-        title="검색"
-        aria-label="검색"
-        aria-current={currentPath === "/search" ? "page" : undefined}
+    </nav>
+
+    <Logo />
+
+    <div class="nav nav-right">
+      {
+        rightLinks.map((item) => (
+          <a
+            href={item.url}
+            class:list={[{ active: isActive(item.url) }]}
+            aria-current={isActive(item.url) ? "page" : undefined}
+          >
+            {item.name}
+          </a>
+        ))
+      }
+      <button
+        class="icon-btn theme-toggle"
+        id="themeToggle"
+        type="button"
+        aria-label="다크 모드로 보기"
+        title="다크 모드로 보기"
+        aria-pressed="false"
       >
-        <IoSearch className="text-xl" />
-        <span class="hidden text-sm min-[420px]:inline">검색</span>
-      </a>
+        <svg
+          class="ico-moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          ><path
+            d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"
+          ></path></svg
+        >
+        <svg
+          class="ico-sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          ><circle cx="12" cy="12" r="4.2"></circle><path
+            d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"
+          ></path></svg
+        >
+      </button>
     </div>
+
+    <!-- mobile controls -->
+    <button
+      class="icon-btn menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="메뉴 열기/닫기"
+      aria-expanded="false"
+      aria-controls="mobileNav"
+    >
+      <svg
+        class="ico-open"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+        ><path d="M4 7h16M4 12h16M4 17h16"></path></svg
+      >
+      <svg
+        class="ico-close"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+        ><path d="M6 6l12 12M18 6L6 18"></path></svg
+      >
+    </button>
+  </div>
+
+  <!-- mobile 3×2 menu -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+    {
+      main.map((item) => (
+        <a
+          href={item.url}
+          class:list={[{ active: isActive(item.url) }]}
+          aria-current={isActive(item.url) ? "page" : undefined}
+        >
+          {item.name}
+        </a>
+      ))
+    }
   </nav>
 </header>
+
+<script>
+  function initStabloHeader() {
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeToggle");
+    const menuBtn = document.getElementById("menuToggle");
+
+    const applyTheme = (theme: string) => {
+      root.setAttribute("data-theme", theme);
+      if (!themeBtn) return;
+      const label = theme === "dark" ? "라이트 모드로 보기" : "다크 모드로 보기";
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.setAttribute("title", label);
+      themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    };
+
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+    if (themeBtn && themeBtn.dataset.bound !== "true") {
+      themeBtn.dataset.bound = "true";
+      themeBtn.addEventListener("click", () => {
+        const next =
+          root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem("stablo-theme", next);
+        } catch {}
+      });
+    }
+
+    if (menuBtn && menuBtn.dataset.bound !== "true") {
+      menuBtn.dataset.bound = "true";
+      menuBtn.addEventListener("click", () => {
+        const open = document.body.classList.toggle("nav-open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+  }
+
+  initStabloHeader();
+  document.addEventListener("astro:page-load", () => {
+    document.body.classList.remove("nav-open");
+    initStabloHeader();
+  });
+</script>

@@ -16,3 +16,6 @@
   @import "./navigation.css";
   @import "./buttons.css";
 }
+
+/* Stablo magazine theme (unlayered so its tokens override layered utilities) */
+@import "./stablo.css";

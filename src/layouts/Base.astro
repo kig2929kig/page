@@ -37,10 +37,21 @@ const ogImage = `${config.site.base_url}${
 ---
 
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- prevent theme flash: apply the saved light/dark choice before first paint -->
+    <script is:inline>
+      (function () {
+        var theme = "light";
+        try {
+          if (localStorage.getItem("stablo-theme") === "dark") theme = "dark";
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
 
     <!-- google search console verification -->
     <meta name="google-site-verification" content="mfsbQGRhX0hZaAYBDtwoJ7uyFUkd3XkcPLHZhAWVDkE" />
@@ -60,7 +71,7 @@ const ogImage = `${config.site.base_url}${
     <meta
       name="theme-color"
       media="(prefers-color-scheme: dark)"
-      content="#1E2A44"
+      content="#0e1116"
     />
     <meta name="generator" content={Astro.generator} />
 

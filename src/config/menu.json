@@ -27,18 +27,6 @@
   ],
   "footer": [
     {
-      "name": "홈",
-      "url": "/"
-    },
-    {
-      "name": "일정",
-      "url": "/calendar/"
-    },
-    {
-      "name": "자료실",
-      "url": "/resources/"
-    },
-    {
       "name": "소개",
       "url": "/about/"
     },
@@ -49,6 +37,14 @@
     {
       "name": "태그",
       "url": "/tags/"
+    },
+    {
+      "name": "일정",
+      "url": "/calendar/"
+    },
+    {
+      "name": "자료실",
+      "url": "/resources/"
     }
   ]
 }

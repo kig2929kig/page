@@ -5,6 +5,8 @@ import { imageDimensions } from "@/lib/utils/imageDimensions";
 import { humanize, plainify, slugify } from "@/lib/utils/textConverter";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import fs from "node:fs";
+import sharp from "sharp";
 
 type Props = {
   posts: CollectionEntry<"posts">[];
@@ -13,110 +15,220 @@ type Props = {
 };
 
 const authors = await getSinglePage("authors");
-const { className, posts, fluid } = Astro.props;
+const { className, posts } = Astro.props;
+
+// Natural aspect ratio of each post image, so a lone featured card can show
+// the whole banner (2.13:1 etc.) without cropping it to 16:9.
+async function naturalRatio(image?: string) {
+  if (!image) return 16 / 9;
+  const file = image.startsWith("/") ? `public${image}` : null;
+  if (file && fs.existsSync(file)) {
+    try {
+      const meta = await sharp(file).metadata();
+      if (meta.width && meta.height) return meta.width / meta.height;
+    } catch {}
+  }
+  const dims = imageDimensions(image, 1344);
+  return dims.width / dims.height;
+}
+
+const palette = [
+  "var(--cat-a)",
+  "var(--cat-b)",
+  "var(--cat-c)",
+  "var(--cat-d)",
+  "var(--cat-e)",
+];
+
+function categoryColor(name: string) {
+  const n = name.toLowerCase();
+  if (n.includes("일상")) return "var(--cat-ilsang)";
+  if (n.includes("it") || n.includes("개발")) return "var(--cat-it)";
+  if (n.includes("장비")) return "var(--cat-jangbi)";
+  if (n.includes("생각")) return "var(--cat-saenggak)";
+  let hash = 0;
+  for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return palette[hash % palette.length];
+}
+
+const cards = await Promise.all(
+  posts.map(async (post, index) => {
+    const postAuthors = authors.filter((author) =>
+      post.data.authors
+        .map((a) => slugify(a))
+        .includes(slugify(author.data.title)),
+    );
+    const ratio = await naturalRatio(post.data.image);
+    const date = post.data.date ? new Date(post.data.date) : null;
+    return {
+      id: post.id,
+      href: `/blog/${post.id}/`,
+      title: post.data.title,
+      description: post.data.description ?? plainify(post.body ?? ""),
+      image: post.data.image,
+      ratio,
+      categories:
+        post.data.categories.length > 0
+          ? post.data.categories.map((c) => ({
+              name: humanize(c),
+              slug: slugify(c),
+              color: categoryColor(c),
+            }))
+          : [],
+      authors:
+        postAuthors.length > 0
+          ? postAuthors.map((a) => ({
+              title: a.data.title,
+              image: a.data.image ?? "/images/kimboojang-avatar.jpg",
+            }))
+          : [{ title: "잉구탱구", image: "/images/kimboojang-avatar.jpg" }],
+      dateText: date ? dateFormat(date) : "",
+      dateIso: date ? date.toISOString().slice(0, 10) : undefined,
+      loading: index === 0 ? "eager" : "lazy",
+    };
+  }),
+);
+
+const single = cards.length === 1;
+const topCards = cards.slice(0, 2);
+const bottomCards = cards.slice(2);
 ---
 
-<div class={`row gy-5 gx-4 ${className ?? ""}`}>
+<div class={className ?? ""}>
   {
-    posts.map((post, i: number) => {
-      const featured = i === 0 && fluid != false;
-      const postAuthors = authors.filter((author) =>
-        post.data.authors
-          .map((author) => slugify(author))
-          .includes(slugify(author.data.title)),
-      );
-      return (
-        <div class={featured ? "col-12" : "col-12 sm:col-6"}>
+    topCards.length > 0 && (
+      <section
+        class:list={["grid-top", { "is-single": single }]}
+        aria-label="최신 글"
+      >
+        {topCards.map((card, i) => (
           <article
-            class:list={[
-              "group/card h-full overflow-hidden rounded-3xl bg-white ring-1 ring-[#E3E9F2] shadow-[0_8px_30px_rgba(53,102,154,0.07)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_36px_rgba(53,102,154,0.13)]",
-              featured && "md:grid md:grid-cols-2 md:items-center",
-            ]}
+            class:list={["card", { "card-single": single }]}
+            style={single ? `--thumb-ratio: ${card.ratio};` : undefined}
           >
-            {post.data.image && (
+            {card.image && (
               <a
-                href={`/blog/${post.id}/`}
-                class:list={[
-                  "group block overflow-hidden bg-[#FFF8EC]",
-                  featured && "md:self-center",
-                ]}
-                aria-label={post.data.title}
+                class="thumb"
+                href={card.href}
+                aria-label={card.title}
+                tabindex="-1"
               >
                 <Image
-                  class="aspect-[1344/630] w-full bg-[#FFF8EC] object-contain transition duration-300 group-hover:scale-[1.02]"
-                  src={post.data.image}
-                  alt={post.data.title}
-                  width={featured ? 936 : 560}
-                  height={imageDimensions(post.data.image, featured ? 936 : 560).height}
-                  loading={i === 0 ? "eager" : "lazy"}
+                  src={card.image}
+                  alt={card.title}
+                  width={single ? 960 : 640}
+                  height={Math.round(
+                    (single ? 960 : 640) /
+                      (single ? card.ratio : 16 / 9),
+                  )}
+                  loading={card.loading}
                 />
               </a>
             )}
-            <div class="flex flex-col px-5 py-5 md:px-7 md:py-6">
-              {post.data.categories.length > 0 && (
-                <ul class="mb-3 flex flex-wrap gap-2">
-                  {post.data.categories.map((category) => (
-                    <li>
-                      <a
-                        href={`/categories/${slugify(category)}/`}
-                        class="inline-block rounded-full bg-[#DCEBF8] px-3 py-1 text-xs font-bold text-[#1E4E79] ring-1 ring-[#B9D2EA] transition hover:bg-[#C7DCEF]"
-                      >
-                        {humanize(category)}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <h2
-                class:list={[
-                  "mb-2.5 font-bold tracking-tight break-keep text-balance text-[#0F172A]",
-                  featured
-                    ? "text-[24px] leading-snug sm:text-[28px]"
-                    : "text-[20px] leading-snug",
-                ]}
+            {card.categories.length > 0 && (
+              <a
+                class="cat"
+                href={`/categories/${card.categories[0].slug}/`}
+                style={`--cat: ${card.categories[0].color};`}
               >
-                <a
-                  href={`/blog/${post.id}/`}
-                  class="block transition duration-300 hover:text-primary"
-                >
-                  {post.data.title}
-                </a>
-              </h2>
-              <p class="line-clamp-3 text-[15px] leading-relaxed break-keep text-[#334155]">
-                {post.data.description
-                  ? post.data.description
-                  : plainify(post.body ?? "")}
-              </p>
-              <div class="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-medium whitespace-nowrap text-[#334155]">
-                {postAuthors.map((author) => (
-                  <a
-                    href="/about/"
-                    class="flex items-center font-medium hover:text-primary"
-                  >
-<span>{author.data.title}</span>
+                {card.categories.map((c) => c.name).join(" · ")}
+              </a>
+            )}
+            <h2 class="title">
+              <a href={card.href}>{card.title}</a>
+            </h2>
+            <div class="meta">
+              {card.authors.map((author) => (
+                <>
+                  <img
+                    class="avatar"
+                    src={author.image}
+                    width="24"
+                    height="24"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <a class="author" href="/about/">
+                    {author.title}
                   </a>
-                ))}
-                <span aria-hidden="true">·</span>
-                <time>{dateFormat(post.data.date!)}</time>
-              </div>
-              {post.data.tags && post.data.tags.filter((tag: string) => !post.data.categories.includes(tag)).length > 0 && (
-                <ul class="mt-4 flex flex-wrap items-center gap-2 text-sm">
-                  {post.data.tags.filter((tag: string) => !post.data.categories.includes(tag)).map((tag: string) => (
-                    <li>
-                      <a
-                        href={`/tags/${slugify(tag)}/`}
-                        class="inline-block rounded-md bg-[#EEF4FA] px-2.5 py-1 text-[13px] font-semibold text-[#1E293B] ring-1 ring-[#D6E3F0] transition hover:bg-[#DCEBF8] hover:text-[#1E4E79]"
-                      >
-                        #{humanize(tag)}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                </>
+              ))}
+              {card.dateText && (
+                <>
+                  <span class="sep" aria-hidden="true">
+                    ·
+                  </span>
+                  <time datetime={card.dateIso}>{card.dateText}</time>
+                </>
               )}
             </div>
           </article>
-        </div>
-      );
-    })
+        ))}
+      </section>
+    )
+  }
+
+  {
+    bottomCards.length > 0 && (
+      <section class="grid-bottom" aria-label="더 많은 글">
+        {bottomCards.map((card) => (
+          <article class="card small">
+            {card.image && (
+              <a
+                class="thumb"
+                href={card.href}
+                aria-label={card.title}
+                tabindex="-1"
+              >
+                <Image
+                  src={card.image}
+                  alt={card.title}
+                  width={480}
+                  height={Math.round(480 / (16 / 9))}
+                  loading={card.loading}
+                />
+              </a>
+            )}
+            {card.categories.length > 0 && (
+              <a
+                class="cat"
+                href={`/categories/${card.categories[0].slug}/`}
+                style={`--cat: ${card.categories[0].color};`}
+              >
+                {card.categories.map((c) => c.name).join(" · ")}
+              </a>
+            )}
+            <h2 class="title">
+              <a href={card.href}>{card.title}</a>
+            </h2>
+            <div class="meta">
+              {card.authors.map((author) => (
+                <>
+                  <img
+                    class="avatar"
+                    src={author.image}
+                    width="20"
+                    height="20"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <a class="author" href="/about/">
+                    {author.title}
+                  </a>
+                </>
+              ))}
+              {card.dateText && (
+                <>
+                  <span class="sep" aria-hidden="true">
+                    ·
+                  </span>
+                  <time datetime={card.dateIso}>{card.dateText}</time>
+                </>
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
+    )
   }
 </div>

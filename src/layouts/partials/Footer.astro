@@ -1,72 +1,49 @@
 ---
-import Social from "@/components/Social.astro";
 import config from "@/config/config.json";
 import menu from "@/config/menu.json";
-import social from "@/config/social.json";
-import { markdownify } from "@/lib/utils/textConverter";
 
-const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isActive = (url: string) =>
-  currentPath === (url.replace(/\/$/, "") || "/");
+const { github, email, copyright } = config.params;
 ---
 
-<footer class="border-t border-[#E8EEF5] bg-white">
-  <div class="container py-6">
-    <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-      <div>
-        <p class="text-base font-bold tracking-tight text-[#0F172A]">
-          {config.site.title}
-        </p>
-        <p
-          set:html={markdownify(config.params.copyright)}
-          class="mt-1 text-sm text-[#334155]"
-        />
-      </div>
-      <nav aria-label="푸터 메뉴">
-        <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[#334155]">
-          {
-            menu.footer.map((item) => (
-              <li>
-                <a
-                  href={item.url}
-                  aria-current={isActive(item.url) ? "page" : undefined}
-                  class:list={[
-                    "inline-block py-1 transition-colors duration-200 hover:text-primary",
-                    isActive(item.url) &&
-                      "font-bold text-primary underline decoration-2 underline-offset-4",
-                  ]}
-                >
-                  {item.name}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-      <div class="flex items-center gap-2">
-        <a
-          href="/rss.xml"
-          aria-label="RSS 구독"
-          title="RSS 구독"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE7F3] bg-white text-[#334155] transition hover:border-[#B9D2EA] hover:bg-[#EBF3FA] hover:text-primary"
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-copy">{copyright}</span>
+    <nav class="footer-links" aria-label="푸터 링크">
+      {
+        menu.footer.map((item) => (
+          <a href={item.url}>{item.name}</a>
+        ))
+      }
+    </nav>
+    <div class="footer-right">
+      <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+          ><path
+            d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.9 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"
+          ></path></svg
         >
-          <svg
-            class="h-5 w-5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M4 11a9 9 0 0 1 9 9" />
-            <path d="M4 4a16 16 0 0 1 16 16" />
-            <circle cx="5" cy="19" r="1" fill="currentColor" stroke="none" />
-          </svg>
-        </a>
-        <Social source={social.main} className="footer-social" />
-      </div>
+      </a>
+      <a href={`mailto:${email}`} aria-label="이메일">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          ><rect x="2.5" y="4.5" width="19" height="15" rx="3"></rect><path
+            d="m3.5 7 8.5 6 8.5-6"></path></svg
+        >
+      </a>
+      <a class="rss-link" href="/rss.xml" aria-label="RSS 구독">
+        <svg class="rss" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+          ><circle cx="6" cy="18" r="2.2"></circle><path
+            d="M4 10.5a9.5 9.5 0 0 1 9.5 9.5h3A12.5 12.5 0 0 0 4 7.5z"
+          ></path><path d="M4 4a16 16 0 0 1 16 16h3A19 19 0 0 0 4 1z"></path></svg
+        >
+        RSS
+      </a>
     </div>
   </div>
 </footer>
