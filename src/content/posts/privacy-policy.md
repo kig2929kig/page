@@ -79,8 +79,6 @@ draft: false
 
 ---
 
----
-
 ## MEOKJI — Analog Ink Camera: Privacy Policy
 
 **Effective date:** December 26, 2026
