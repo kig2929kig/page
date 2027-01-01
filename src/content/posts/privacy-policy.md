@@ -10,7 +10,7 @@ tags: ["개인정보처리방침", "먹지캠", "MEOKJI"]
 draft: false
 ---
 
-**시행일:** 2026년 12월 26일
+**시행일:** 2026년 12월 26일 (최초) · **개정 시행일:** 2027년 1월 1일 (v1.0.1)
 **앱:** 먹지캠 (MEOKJI — Analog Ink Camera) · `com.ingutengu.meokjicam`
 **개발자:** 잉구탱구 · **문의:** kig2929kig@gmail.com
 
@@ -29,6 +29,7 @@ draft: false
 - 앱 안에서 입력하는 제목·문구·메모·날짜·명함 정보 등은 **기기 안에서만 이미지로 그려지며** 외부로 전송되지 않습니다.
 - 앱은 분석(애널리틱스)·광고·크래시 리포팅·소셜 로그인 등 **제3자 SDK를 포함하지 않습니다.**
 - Google Play의 "데이터 보안" 섹션에도 앱이 수집하거나 공유하는 데이터가 **없음**으로 신고되어 있습니다.
+- v1.0.1에서 더한 기기 내 AI 기능(인물 분리 `Longpipe`, 얼굴 영역 감지 `YuNet` 등)도 **기기 안에서만 일시적으로 실행**되며, 그 결과는 화면 표시와 인화에만 쓰이고 **별도 얼굴 특징 데이터나 이미지를 저장·전송하지 않습니다.**
 
 ## 3. 정보의 전송 및 제3자 제공 — 없음
 
@@ -50,6 +51,9 @@ draft: false
 ## 5. 사진 처리와 저장 위치
 
 - 사진의 필터 처리, 템플릿 합성 등 **모든 처리는 기기 안에서만** 이루어집니다(100% 온디바이스).
+- v1.0.1의 AI 필터(스케치·펜화·연필 소묘·수묵·동판화)와 인물 분리·얼굴 영역 감지에 쓰는 신경망 모델은 앱에 함께 넣어 배포하며(오프라인), 사진은 기기 안에서만 추론됩니다. 추론에 쓰는 중간 데이터와 결과는 메모리에서만 임시로 쓰이고 **저장하거나 외부로 전송하지 않습니다.**
+- 얼굴 영역 감지(`YuNet`, OpenCV Zoo)는 입 주변의 불필요한 선을 정리해 필터 품질을 높이는 용도로만 쓰며, 얼굴을 식별하거나 신원을 확인하지 않습니다. 얼굴 특징 데이터(생체 템플릿)를 만들거나 저장하지 않습니다.
+- 인물 분리(`Longpipe`)는 사진 속 인물과 배경을 나눠 배경을 비우거나 종이 여백으로 바꾸는 용도로만 쓰며, 그 결과를 따로 저장하지 않습니다.
 - 완성된 이미지는 이용자의 갤러리(`MediaStore`)에만 저장됩니다. 앱 전용 서버나 클라우드 저장소는 없습니다.
 - 앱은 자동 백업을 사용하지 않도록 설정(`allowBackup=false`)되어 있어, 앱 데이터가 클라우드 백업으로 올라가지 않습니다.
 - 갤러리에 저장된 이미지는 이용자가 직접 관리하고 삭제할 수 있습니다.
@@ -68,7 +72,8 @@ draft: false
 ## 8. 방침의 변경
 
 - 앱 기능이나 관련 법령이 바뀌면 이 방침을 개정할 수 있습니다. 변경 시 이 페이지에 개정 내용과 시행일을 게시하며, 중요한 변경은 앱 업데이트 정보 또는 이 페이지를 통해 안내합니다.
-- 이 방침의 시행일은 2026년 12월 26일입니다.
+- 이 방침의 시행일은 2026년 12월 26일이며, 최종 개정일은 2027년 1월 1일(v1.0.1)입니다.
+- 개정 이력: 2026년 12월 26일 최초 시행(v1.0.0) · 2027년 1월 1일 개정(v1.0.1) — 기기 내 AI 처리(인물 분리·얼굴 영역 감지 등)의 일시 처리·무저장·무전송 고지 추가
 
 ## 9. 연락처
 
@@ -81,7 +86,7 @@ draft: false
 
 ## MEOKJI — Analog Ink Camera: Privacy Policy
 
-**Effective date:** December 26, 2026
+**Effective date:** December 26, 2026 (initial) · **Revised effective date:** January 1, 2027 (v1.0.1)
 **App:** MEOKJI — Analog Ink Camera (먹지캠) · `com.ingutengu.meokjicam`
 **Developer:** 잉구탱구 (Ingutangu) · **Contact:** kig2929kig@gmail.com
 
@@ -100,6 +105,7 @@ This privacy policy applies to the mobile app **MEOKJI — Analog Ink Camera** (
 - Text you type inside the App (titles, memos, dates, business-card details) is **rendered only on your device** into an image and is never sent anywhere.
 - The App includes **no third-party SDKs** — no analytics, no advertising, no crash reporting, no social login.
 - The Google Play "Data safety" section declares that the App **collects and shares no data**.
+- The on-device AI features added in v1.0.1 (person separation with `Longpipe`, face-region detection with `YuNet`, and others) also run **only temporarily on your device**. Their results are used solely for on-screen display and printing, and **no separate facial-feature data or images are stored or transmitted.**
 
 ## 3. Transmission and Sharing — None
 
@@ -121,6 +127,9 @@ This privacy policy applies to the mobile app **MEOKJI — Analog Ink Camera** (
 ## 5. Photo Processing and Storage
 
 - All processing — filters, template compositing, and so on — happens **only on your device** (100% on-device).
+- The neural-network models used by the v1.0.1 AI filters (sketch, pen drawing, graphite pencil, ink wash, engraving) and by person separation and face-region detection are bundled with the App and run offline; photos are inferred only on your device. Intermediate data and results of inference are used only temporarily in memory and are **never stored or transmitted externally.**
+- Face-region detection (`YuNet`, OpenCV Zoo) is used only to tidy stray lines around the mouth and improve filter quality. It does not identify faces or verify identity, and it neither creates nor stores facial-feature data (biometric templates).
+- Person separation (`Longpipe`) is used only to separate a person from the background so that the background can be cleared or faded into paper; its result is not stored separately.
 - Finished images are saved only to your gallery (`MediaStore`). There is no app server or cloud storage.
 - Automatic backup is disabled (`allowBackup=false`), so app data is not uploaded to cloud backup.
 - Images saved to your gallery can be managed and deleted by you at any time.
@@ -139,7 +148,8 @@ This privacy policy applies to the mobile app **MEOKJI — Analog Ink Camera** (
 ## 8. Changes to This Policy
 
 - If app features or applicable laws change, we may revise this policy. Any changes will be posted on this page together with the effective date, and material changes will be announced through app update notes or this page.
-- The effective date of this policy is December 26, 2026.
+- The effective date of this policy is December 26, 2026, and its latest revision date is January 1, 2027 (v1.0.1).
+- Revision history: December 26, 2026 initial version (v1.0.0) · January 1, 2027 revision (v1.0.1) — disclosure added for on-device AI processing (person separation, face-region detection, etc.): temporary processing, no storage, no transmission.
 
 ## 9. Contact
 
